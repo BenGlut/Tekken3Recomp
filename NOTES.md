@@ -8,14 +8,16 @@ the European ones, checked on our disc.
 
 ## Run (Mac mini, hidden window, the disc as it is)
 
-- Seen: opening film, title menu, fighter choice, VS screen, fights against Nina and Lei, "Continue", option menu.
+- Seen: opening film, title menu, fighter choice, VS screen, fights, "Continue", option menu, memory card page.
 - Screen state (0x800AE1CC): 3 film and title, 4 menu, 9 fighter choice, 11 VS screen, 8 fight, 5 option menu.
 - START opens the menu and chooses there; CROSS does nothing on the title.
 - Picture: film 256x240 24 bits; menu, fighter choice and fight 368x480 interlaced. No combing in the pictures taken.
-- Speed: 3,499 VBlanks in 70.3 s = 49.75 a second while interlaced. The engine has no interlaced PAL rate (a console draws
-  about 50.0), so this is about 0.5 % slow: an engine matter, open.
-- Sound, dummy driver: 0 gaps; 66.1 s taken by the device in 70.3 s, the rest dropped. Not measured on a real device.
-- Unknown dispatches 0; 12 instructions interpreted with the ten code members translated.
+- Speed, engine a9deef1e (PAL interlaced field of 312.5 lines, branch not yet in the common engine): fight 3,513 VBlanks in
+  70.3 s = 49.99 a second; film 1,510 in 30.4 s = 49.74. A console's rates are 49.99 interlaced and 49.75 progressive. With
+  64014b5e the fight ran at 49.75, 0.5 % slow.
+- Sound, dummy driver: 0 gaps in both windows; the device takes less than real time and drops the rest. Not measured on a
+  real device.
+- Unknown dispatches 0; 12 to 348 instructions interpreted in a run, under 0.001 %, with the ten code members translated.
 - CD: no command 0x11 (GetlocP) on the routes so far (film, menu, fighter choice, fight, options).
 - Option menu: game option, button configuration, records, display adjust, memory card, exit. Game option: difficulty, fight
   count, round time, character change at continue, guard damage, select cursor hold, quick select, BGM, speaker out. No
@@ -23,7 +25,7 @@ the European ones, checked on our disc.
 - Title menu, from arcade downwards: arcade, VS (skipped while only one pad is plugged in), team battle, time attack,
   survival, Tekken Force, practice, option. Theatre and Tekken Ball are not there on a fresh card.
 - A fight reached (screen 8) in arcade, time attack, survival, Tekken Force and practice; team battle stops on screen 10 (team
-  choice) until the team is full. 0 unknown dispatches and no GetlocP in any of them.
+  choice) until the team is full. VS and team battle reach a fight with two pads. 0 unknown dispatches and no GetlocP in any.
 
 ## Disc
 
