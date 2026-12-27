@@ -62,7 +62,7 @@
 
 | | | |
 |---|---|---|
-| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Played** | The opening film, the title menu, and a first fight in arcade, VS, team battle, time attack, survival, Tekken Force and practice. 30 minutes of arcade fights without a stop at internal resolution 4x, up to stage 4. All driven by a script on the macOS kit. The last stages, the endings and unlocked fighters are not played |
+| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Played** | The opening film, the title menu, and a first fight in arcade, VS, team battle, time attack, survival, Tekken Force and practice. 30 minutes of arcade fights without a stop at internal resolution 4x, up to arcade stage 4. The ten arenas of the starting fighters, each fought in practice. All driven by a script on the macOS kit. The later arcade stages, the endings and unlocked fighters are not played |
 | <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The speed of the European console: 49.99 pictures a second in the fights at internal resolution 4x, the default (Mac mini M4); 49.75 in the opening film |
 | <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Response** | In the option menu the picture answers a button 3 pictures later (60 ms). Not measured with a real pad and screen |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Memory card** | Options saved on the card are there again after a restart; the game loads them by itself |

@@ -8,7 +8,8 @@ First public version.
 - Arcade, VS, team battle, time attack, survival, Tekken Force, practice and options; saves on the memory card.
 
 Tested by a script on macOS (Apple Silicon), from the kit set up with a disc image: the menus, a first fight in each mode, a
-save and a load on the memory card, and 30 minutes of arcade fights without a stop at internal resolution 4x.
+save and a load on the memory card, 30 minutes of arcade fights without a stop at internal resolution 4x, and each of the ten
+arenas of the starting fighters for 15 seconds on a MacBook Pro M1.
 
-Not tested: a real controller, later stages and endings, Theatre, Tekken Ball, unlocked fighters, Windows and Linux in play.
+Not tested: a real controller, later arcade stages and endings, Theatre, Tekken Ball, unlocked fighters, Windows and Linux in play.
 No person has played it yet.

@@ -83,11 +83,15 @@ area = "Title, menus, and a fight in arcade, VS, team battle, time attack, survi
 state = "Works, played by a script on macOS"
 
 [[status]]
-area = "30 minutes of arcade fights without a stop, up to stage 4"
+area = "30 minutes of arcade fights without a stop, up to arcade stage 4"
 state = "Works, played by a script on macOS at internal resolution 4x: no sound gap, no crash"
 
 [[status]]
-area = "Stage 5 onwards, the endings, Theatre, Tekken Ball, unlocked fighters"
+area = "The ten arenas of the starting fighters, each fought in practice"
+state = "Works, played by a script on macOS (MacBook Pro M1, internal resolution 4x): about 50 pictures a second, no sound gap"
+
+[[status]]
+area = "Arcade stage 5 onwards, the endings, Theatre, Tekken Ball, unlocked fighters"
 state = "Not tested yet"
 
 [[status]]

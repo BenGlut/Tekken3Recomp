@@ -16,18 +16,18 @@ the European ones, checked on our disc.
   70.3 s = 49.99 a second; opening film 1,514 in 30.4 s = 49.75. A console's rates are 49.99 interlaced and 49.75 progressive.
   With 64014b5e, without the interlaced rate, the fight ran at 49.75, 0.5 % slow.
 - Sound, dummy driver: 0 gaps in both windows; the device takes less than real time and drops the rest.
-- Sound, real device (MacBook Pro, Apple M1; the kit's program, `tools/run/sound_job.sh`, volume 0, 5 minutes of arcade fights): the device took
-  300 s of sound in the 300 s, 0 gaps, 0 samples dropped, 49.98 to 49.99 pictures a second, memory 669 MB at most.
-- Kit set up as a player on the Mac mini (generate, then rebuild): 2 min 14 s; the folder is 1.4 GB, `build-release` 286 MB.
-- 30 minutes from the kit (Mac mini, `soak.py`, random moves): 17 arcade fights, up to stage 4; 49.96 to 49.99 pictures a
-  second each minute, 0 sound gaps, 0 unknown dispatches, no GetlocP; 6,516 instructions interpreted of 44 billion. Memory went
-  from 650 to 766 MB, more slowly at the end (15 MB in the last five minutes).
-- Internal resolution: a new player gets 4x (the framework's default; `PLAYER_VIDEO=1` in `run.sh`). The routes and the first
-  30 minutes above ran at the console's resolution.
-- At 4x (kit, Mac mini): 30 minutes of arcade, 16 fights, up to stage 4, 49.97 to 49.99 pictures a second each minute, 0 sound
-  gaps, 0 unknown dispatches, no GetlocP, memory 646 to 762 MB. A 30 s fight of the film: 1,500 VBlanks in 30.0 s = 49.99, 660 MB.
-- Real sound device at 4x (MacBook Pro, Apple M1, volume 0, 5 minutes of arcade): 0 gaps, 0 samples dropped, about 60 s of sound
-  taken each minute, 49.98 to 49.99 pictures a second, memory 688 MB at most.
+- **The kit a player gets** is built without the engine's diagnostic recorders (CMakeLists.txt). The figures below are of the macOS zip
+  of the "Setup kit" run 52080986360 (commit ad162b2), set up from the disc as a player does: 117 s on the Mac mini, folder 1.4 GB,
+  `build-release` 282 MB. A new player gets internal resolution 4x (the framework's default; `PLAYER_VIDEO=1` in `run.sh`).
+- 30 minutes of arcade at 4x (that kit, Mac mini, `soak.py`, random moves): 17 fights, 49.98 to 50.00 pictures a second each minute,
+  0 sound gaps, 0 unknown dispatches, 436,036 instructions interpreted, memory 231 to 242 MB. The same run with the recorders on
+  (kit before): same speed, memory 646 to 762 MB. A kit without recorders keeps no CD history: GetlocP is counted on the routes above
+  (none). The silent test device takes less than real time and drops the rest, with or without recorders.
+- Real sound device at 4x (MacBook Pro, Apple M1, that program, `sound_job.sh` then `soak.py`, volume 0, 5 minutes of arcade): 0 gaps,
+  0 samples dropped, 49.98 to 49.99 pictures a second, memory 189 to 218 MB.
+- Each of the ten arenas of the starting fighters (`stages.py`: practice against each of the ten fighters, a save state at the start, 15 s of
+  random moves; MacBook Pro M1, real device, 4x): 49.99 to 50.01 pictures a second, 0 gaps, 0 samples dropped, on all ten.
+- A 30 s fight of the film at 4x (Mac mini, kit with the recorders): 1,500 VBlanks in 30.0 s = 49.99.
 - Pictures and film (`IR=4x`, `screenshot_hires`): 1472x1920, scaled to 4:3. No combing seen on moving limbs: each picture is
   one whole drawn frame. The film's fight replayed from its save state ends on the same picture byte for byte, and its sound
   is the same as the first take's, byte for byte.
@@ -35,7 +35,7 @@ the European ones, checked on our disc.
   decoded again by a second decoder, against what the game received: likeness 1.0000, gain 0.7422. The game sets the CD
   drive's own volume to 95 of 128 in the fight, which is that gain exactly (read in a saved state). The chip's output is within
   0.01 dB of voices + music at the game's volumes. Not compared with a recording of a console.
-- Memory card (f33b5dde): ROUND TIME moved to 50 s, MEMORY CARD SAVE answered "SAVE OK!", the card holds
+- Memory card (f33b5dde; done again with the kit above): ROUND TIME moved to 50 s, MEMORY CARD SAVE answered "SAVE OK!", the card holds
   BESCES-01237TEKKEN-3; after a new start the value was still 50 s before any press (the game loads its file by itself), and
   MEMORY CARD LOAD answered "LOAD OK!".
 - A new picture every VBlank in a fight (the display is set once a VBlank): the game already draws 50 pictures a second.
