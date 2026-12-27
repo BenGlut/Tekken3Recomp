@@ -2,13 +2,13 @@
 draw_queries), scene by scene. Not matched_draws: a draw can find its picture in the pack and still be drawn without it. An applied draw may
 show the pack's index picture (no smoothing) or be HD only in a part: run the count again on the pack without its *-index.png files to know
 what has colours of its own, with the pack loaded (run.sh with GAME_HD=<pack folder>), and for each scene the live uploads that the pack
-does not hold. <folder>/counts.json: {scene: [matched, queries]}, <folder>/missing.json, a picture of each scene. Port 4384.
+does not hold. <folder>/counts.json: {scene: [applied, queries, matched]}, <folder>/missing.json, a picture of each scene. Port 4384.
   from hd_count import *; opened(folder)"""
 import json, os, random
 from steps import *
 
 SCREEN = 0x800AE1CC
-rng = random.Random(7); counts, missing, last, where = {}, {}, [0, 0], ['']
+rng = random.Random(7); counts, missing, last, where = {}, {}, [0, 0, 0], ['']
 
 def opened(folder, keep=False):
     """the folder of the count; keep: add to what it already holds"""
@@ -19,14 +19,14 @@ def opened(folder, keep=False):
 def read():
     r = call('hd_textures')
     if not r.get('ok') or not r.get('replacements') or not r.get('replacement_count'): fail(f'no HD pack is loaded: {r}')
-    return [r['applied_draws'], r['draw_queries']]
+    return [r['applied_draws'], r['draw_queries'], r['matched_draws']]
 
 def start():
     """the count of a scene begins here"""
     last[:] = read()
 
 def stop(name):
-    now = read(); got = [now[0] - last[0], now[1] - last[1]]; counts[name] = got; seen = {}
+    now = read(); got = [now[i] - last[i] for i in range(3)]; counts[name] = got; seen = {}
     for y in range(4, 512, 16):
         for x in range(8, 1024, 32):
             for u in call('hd_uploads', x=x, y=y).get('uploads', []):
@@ -34,7 +34,7 @@ def stop(name):
     missing[name] = list(seen.values())
     r = call('screenshot_hires', path=f'{where[0]}/{name}.png')
     if not r.get('ok'): say('no picture of', name, r)
-    say(name, f'{got[0]} of {got[1]} draws with HD ({100 * got[0] / got[1]:.1f} %)' if got[1] else 'no textured draw', len(seen), 'uploads not in the pack')
+    say(name, f'{got[0]} of {got[1]} draws with HD ({100 * got[0] / got[1]:.1f} %; {got[2]} found a picture)' if got[1] else 'no textured draw', len(seen), 'uploads not in the pack')
     json.dump(counts, open(f'{where[0]}/counts.json', 'w'), indent=1); json.dump(missing, open(f'{where[0]}/missing.json', 'w'))
     start()
 

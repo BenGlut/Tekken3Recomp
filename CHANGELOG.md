@@ -5,7 +5,7 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 ## 0.2.0 - in preparation
 
 - HD textures made on your computer from your own disc: the switch "HD Textures (from your disc)" in the launcher's Mods page.
-- A new version unpacked over an older folder now asks to rebuild, instead of starting the old game.
+- A new version unpacked over an older folder now asks to rebuild, instead of starting the old game, and compiles everything again.
 - A game folder that was moved or copied sets itself up again, and keeps your saves (new in the engine; not tried with this game).
 - The setup can download its tools with a Python from python.org that has no certificates installed (new in the engine; not tried with this game).
 
