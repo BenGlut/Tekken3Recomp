@@ -1,3 +1,4 @@
+# Facts for the public site. "played" = the game was played on that system; "built" = a kit was built and checked there; "untested" = neither.
 schema = 1
 id = "tekken-3"
 name = "Tekken 3 Recompiled"
@@ -6,7 +7,7 @@ year = 1998
 serial = "SCES-01237"
 region = "Europe (PAL)"
 languages = ["en"]
-summary = "Tekken 3, from your own disc."
+summary = "The 3D fighting game, built on your computer from your own disc."
 saves = "saves` / `build-release/saves"
 after_build = ["Confirm BIOS and Disc", "PLAY"]
 
@@ -14,7 +15,7 @@ after_build = ["Confirm BIOS and Disc", "PLAY"]
 cue = 1
 bin = 3
 chd = false
-note = ""
+note = "Keep all 3 .bin files beside the .cue: tracks 2 and 3 are audio."
 
 [exe]
 macos = "Tekken_3"
@@ -32,13 +33,73 @@ memory = ""
 measured_on = ""
 
 [systems]
-macos = "not tested"
-windows = "not tested"
-linux = "not tested"
+macos = "played"
+windows = "built"
+linux = "built"
+
+[hd]
+method = "none"
+switch = ""
+command = ""
+ai_pass = false
+time = ""
+size = ""
+needs = []
+
+[[adds]]
+id = "computer"
+text = "Tekken 3 as native code: a program of its own, not an emulator"
+
+[[adds]]
+id = "disc"
+text = "A free BIOS comes with the kit: no PlayStation BIOS is needed"
+
+[[controls]]
+pad = "D-pad"
+action = "Move, jump, crouch"
+
+[[controls]]
+pad = "Square"
+action = "Left punch"
+
+[[controls]]
+pad = "Triangle"
+action = "Right punch"
+
+[[controls]]
+pad = "Cross"
+action = "Left kick; choose in the menus"
+
+[[controls]]
+pad = "Circle"
+action = "Right kick"
+
+[[controls]]
+pad = "Start"
+action = "Start, pause"
 
 [[status]]
-area = "The whole game"
+area = "Title, menus, and a fight in arcade, VS, team battle, time attack, survival, Tekken Force and practice"
+state = "Works, played by a script on macOS"
+
+[[status]]
+area = "Later stages, the endings, Theatre, Tekken Ball, unlocked fighters"
 state = "Not tested yet"
 
+[[status]]
+area = "Memory card: options saved, found again after a restart"
+state = "Works, played by a script on macOS"
+
+[[status]]
+area = "Speed"
+state = "The console's own: 49.99 pictures a second in menus and fights, 49.75 in the opening film (Mac mini M4)"
+
+[[status]]
+area = "Two players on one computer, a real controller"
+state = "A script reached a VS fight with two pads; a person has not played it, a real controller is not tested"
+
 [[known_issues]]
-text = "Not built or played yet."
+text = "So far the game has only been played by a script on macOS, not by a person."
+
+[[known_issues]]
+text = "Windows and Linux kits are built but not played."
