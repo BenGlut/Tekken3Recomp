@@ -3,7 +3,7 @@
 Tekken 3 (Europe (PAL), SCES-01237) translated to native code with psxrecomp. [NOTES.md](NOTES.md) explains the game and holds the commands,
 [CHANGELOG.md](CHANGELOG.md) what each version brought.
 
-- **Nothing leaves this computer yet**: no public repository, no push, no message, before the owner's yes.
+- **Tags, releases and the repository's visibility belong to the maintainer**, once the proof of the version is complete. No message to other people without the maintainer's yes.
 - **No game data**, BIOS, disc image, `.sbi` file, memory capture or extracted texture in any commit, kit or issue. Pictures of the running game are fine.
 - **Never edit generated code.** A correction goes in the configuration, then a mod, then the framework. Before a framework fix, look for an
   open pull request that already does it, and keep its author's name.
