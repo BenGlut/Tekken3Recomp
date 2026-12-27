@@ -3,6 +3,7 @@
 The game keeps the number of the running screen at SCREEN (u16; the program switches on it at 0x80028C64); every change is printed.
 Every command given to the CD drive is counted on the way: a libcrypt check has to read the Q subchannel, command 0x11 (GetlocP)."""
 import collections
+import time
 from steps import *
 
 SCREEN = 0x800AE1CC
@@ -35,5 +36,18 @@ reach('select', lambda: screen() == SELECT, keys='CROSS', limit=120); mode_of('s
 reach('fight', lambda: screen() == FIGHT, keys='CROSS', limit=200); mode_of('fight')
 for k in range(1, 5):
     frames(150); screen(); shot(f'fight-{k}')
+
+def sound():
+    a = call('audio_stats'); host = next(t for t in a['taps'] if t['name'] == 'host')
+    return host['frames'], host['audible'], a['out']['underruns'], a['out']['overflow_drops']
+
+mode_of('speed window start'); h0 = sound(); f0, t0 = frame(), time.time()
+while time.time() - t0 < 70:
+    time.sleep(1); screen()
+f1, t1 = frame(), time.time(); h1 = sound(); mode_of('speed window end')
+d = t1 - t0
+say(f'speed: {f1 - f0} VBlanks in {d:.1f} s = {(f1 - f0) / d:.2f} a second')
+say(f'sound host line: {(h1[0] - h0[0]) / 44100:.1f} s of samples in {d:.1f} s, audible {h1[1] - h0[1]}, '
+    f'gaps {h1[2] - h0[2]}, dropped {h1[3] - h0[3]} samples')
 say('CD commands executed', dict(counts), 'missed', lost, 'GetlocP', sum(n for c, n in counts.items() if int(c, 0) == 0x11))
 report()
