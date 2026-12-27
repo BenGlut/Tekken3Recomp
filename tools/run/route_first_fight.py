@@ -8,12 +8,13 @@ from steps import *
 
 SCREEN = 0x800AE1CC
 FILM, MENU, SELECT, FIGHT = 3, 4, 9, 8       # as seen in a run; 3 covers the opening film and the title
-seen, counts, lost, last = -1, collections.Counter(), 0, None
+seen, counts, lost, last, history = -1, collections.Counter(), 0, None, True
 
 def drive():
-    global seen, lost
+    global seen, lost, history
     r = call('cdrom_command_history', count=8192)
-    if not r.get('ok'): fail(f"no CD command history: {r.get('error')}")
+    if not r.get('ok'):                                    # a player's build keeps no history: the commands are then not counted
+        history = False; return
     new = sorted((e for e in r['entries'] if e['seq'] > seen), key=lambda e: e['seq'])
     if new:
         lost += max(0, new[0]['seq'] - seen - 1); seen = new[-1]['seq']
@@ -58,5 +59,6 @@ for k in range(1, 5):
     frames(150); screen(); shot(f'fight-{k}')
 
 window('fight', 70)
-say('CD commands executed', dict(counts), 'missed', lost, 'GetlocP', sum(n for c, n in counts.items() if int(c, 0) == 0x11))
+if history: say('CD commands executed', dict(counts), 'missed', lost, 'GetlocP', sum(n for c, n in counts.items() if int(c, 0) == 0x11))
+else: say('CD commands not counted: this build keeps no history')
 report()

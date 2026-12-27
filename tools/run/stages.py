@@ -18,7 +18,7 @@ def state(op, slot):
         if time.time() > end: fail(f'state {op} {slot} never done')
         time.sleep(0.05)
 def slot_file(slot):
-    found = glob.glob(f'{W}/saves-test/**/*slot{slot:02d}*', recursive=True)
+    found = glob.glob(f'{W}/saves-test/**/*slot{slot:02d}.pst', recursive=True)      # beside it lies a .thumb, written later
     return max(found, key=os.path.getmtime) if found else fail(f'no file for slot {slot}')
 
 def fight_on():
@@ -37,7 +37,7 @@ if WHAT == 'make':
         for _ in range(i): press('RIGHT', after=12)
         shot(f'opponent-{i}'); press('CROSS', after=60)
         reach(f'fight-{i}', lambda: u16(SCREEN) == 8, keys='CROSS', limit=120)
-        frames(350); shot(f'stage-{i}'); state('save', 7)
+        frames(350); press('CROSS', after=150); shot(f'stage-{i}'); state('save', 7)   # CROSS closes the practice menu (1P FREESTYLE)
         f = slot_file(7); shutil.copy(f, f'{FOLDER}/stage-{i}.pst'); open(f'{FOLDER}/slot-path.txt', 'w').write(os.path.relpath(f, W))
         r = call('screenshot_hires', path=f'{FOLDER}/stage-{i}.png')
         if not r.get('ok'): fail(f'no picture of stage {i}: {r}')
