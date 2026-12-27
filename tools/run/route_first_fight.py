@@ -31,8 +31,11 @@ def mode_of(name):
     say(name, 'picture', g.get('width'), 'x', g.get('height'), 'interlace', st >> 22 & 1, 'tall', st >> 19 & 1, '24 bits', g.get('depth24'))
 
 say('video', call('vblank_rate').get('video_standard'))
-reach('title', lambda: screen() == TITLE, keys='START', limit=200); mode_of('title')
-reach('select', lambda: screen() == SELECT, keys='CROSS', limit=120); mode_of('select')
+# screen 3 is the opening film, the title and the menu; START leaves the film, START again opens the menu (CROSS does nothing there)
+reach('film', lambda: screen() == TITLE, keys='START', limit=200); mode_of('film')
+press('START', after=150); screen(); shot('title')
+press('START', after=100); screen(); shot('menu'); mode_of('menu')
+reach('select', lambda: screen() == SELECT, keys='START CROSS', limit=120); mode_of('select')
 reach('fight', lambda: screen() == FIGHT, keys='CROSS', limit=200); mode_of('fight')
 for k in range(1, 5):
     frames(150); screen(); shot(f'fight-{k}')

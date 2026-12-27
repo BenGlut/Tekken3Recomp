@@ -3,9 +3,11 @@
 from steps import *
 
 SCREEN = 0x800AE1CC
-reach('title', lambda: u16(SCREEN) == 3, keys='START', limit=200)
+reach('film', lambda: u16(SCREEN) == 3, keys='START', limit=200)
+press('START', after=150); shot('title')
+press('START', after=100); shot('menu')
 press('UP', after=60); shot('menu-option')
-press('CROSS', after=200); say('screen', u16(SCREEN)); shot('option')
+press('START', after=200); say('screen', u16(SCREEN)); shot('option')
 for k in range(1, 13):
     press('DOWN', after=30); shot(f'option-down-{k}')
 report()

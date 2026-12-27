@@ -24,11 +24,17 @@ def say(*a): print(f'{time.time() - T0:6.1f}s frame {frame()}', *a, flush=True)
 def shot(name):
     global _n; _n += 1; p = f'{OUT}/{_n:03d}-{name}.png'
     if os.path.exists(p): os.remove(p)
-    picture(p); end = time.time() + 5                                                    # the game writes it with its next picture
-    while time.time() < end:
-        if os.path.exists(p) and open(p, 'rb').read()[-8:-4] == b'IEND': return p
-        time.sleep(0.02)
-    sys.exit(f'FAILED: no picture {p}')
+    def written(seconds):
+        end = time.time() + seconds
+        while time.time() < end:
+            if os.path.exists(p) and open(p, 'rb').read()[-8:-4] == b'IEND': return True
+            time.sleep(0.02)
+        return False
+    picture(p)                                                                           # the game writes it with its next picture
+    if written(5): return p
+    r = call('screenshot_file', path=p)                                                  # nothing presented (a load): the video memory
+    if written(5): say('picture', name, 'taken from the video memory'); return p
+    sys.exit(f'FAILED: no picture {p}: {r}')
 def fail(why):
     try: shot('failed'); print(call('dispatch_stats'))
     except (OSError, ValueError, SystemExit) as e: print('no answer from the game:', e)
