@@ -16,6 +16,8 @@ the European ones, checked on our disc.
   70.3 s = 49.99 a second; opening film 1,514 in 30.4 s = 49.75. A console's rates are 49.99 interlaced and 49.75 progressive.
   With 64014b5e, without the interlaced rate, the fight ran at 49.75, 0.5 % slow.
 - Sound, dummy driver: 0 gaps in both windows; the device takes less than real time and drops the rest.
+- Sound, real device (MacBook Pro, Apple M1; the kit's program, `tools/run/sound_job.sh`, volume 0, 5 minutes of arcade fights): the device took
+  300 s of sound in the 300 s, 0 gaps, 0 samples dropped, 49.98 to 49.99 pictures a second, memory 669 MB at most.
 - Kit set up as a player on the Mac mini (generate, then rebuild): 2 min 14 s; the folder is 1.4 GB, `build-release` 286 MB.
 - Memory card (f33b5dde): ROUND TIME moved to 50 s, MEMORY CARD SAVE answered "SAVE OK!", the card holds
   BESCES-01237TEKKEN-3; after a new start the value was still 50 s before any press (the game loads its file by itself), and
