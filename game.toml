@@ -3,7 +3,7 @@
 [game]
 name = "Tekken 3"
 id = "SCES-01237"
-players = 1
+players = 2
 exe = "disc/TEKKEN3/SCES_012.37"
 disc = "disc/game.cue"  # placeholder; the launcher stores the player's own disc in user settings
 load_address = "0x80010000"

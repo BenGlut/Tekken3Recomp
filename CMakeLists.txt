@@ -28,7 +28,7 @@ psxrecomp_add_game_runtime(psx-runtime
     WINDOW_TITLE "Tekken 3"
     EXE_NAME "Tekken_3"
     DEFAULT_GAME_CONFIG_PATH "game.toml"
-    MAX_PLAYERS 1
+    MAX_PLAYERS 2
     APP_ICON "${CMAKE_CURRENT_SOURCE_DIR}/assets/psxrecomp.ico"
     # The overlay entry must stay before CODEGEN_SETUP_SOURCES (multi-value).
     ${_overlays}
