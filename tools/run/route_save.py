@@ -11,8 +11,7 @@ SAVE = sys.argv[1] == 'save'
 def go(key, times=1, after=30):
     for _ in range(times): press(key, after=after)
 
-reach('film', lambda: u16(SCREEN) == 3, keys='START', limit=200)
-reach('menu', lambda: u16(SCREEN) == 4, keys='START', limit=60); frames(90)
+reach('menu', lambda: u16(SCREEN) == 4, keys='START', limit=200); frames(90)
 go('UP', after=60); press('START', after=200); say('screen', u16(SCREEN))
 press('START', after=150); shot('game-option')
 if SAVE:
@@ -25,6 +24,7 @@ if not SAVE: go('DOWN')
 press('CROSS', after=120); shot('card-asks')
 press('START', after=60); shot('card-works-1'); frames(300); shot('card-works-2'); frames(600); say('screen', u16(SCREEN)); shot('card-done')
 if not SAVE:
+    press('TRIANGLE', after=60); shot('card-after-load')           # puts the message away
     go('DOWN', 2); press('CROSS', after=150); shot('option-menu-again')
     go('UP', 4); press('CROSS', after=150); shot('game-option-after-load')
 report()

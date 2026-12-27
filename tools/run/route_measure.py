@@ -34,8 +34,7 @@ def delay(key):
     put(1); call('continue'); frames(40)
     return n
 
-reach('film', lambda: u16(SCREEN) == 3, keys='START', limit=200)
-reach('menu', lambda: u16(SCREEN) == 4, keys='START', limit=60); frames(90)
+reach('menu', lambda: u16(SCREEN) == 4, keys='START', limit=200); frames(90)
 press('UP', after=60); press('START', after=200); say('screen', u16(SCREEN)); shot('option-menu')
 say('no button, VBlanks until a change (0 = none):', [delay('') for _ in range(2)])
 say('button to picture, VBlanks:', [delay('DOWN' if k % 2 == 0 else 'UP') for k in range(8)])

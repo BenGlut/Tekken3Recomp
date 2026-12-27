@@ -26,8 +26,7 @@ def screen():
 def gaps():
     o = call('audio_stats').get('out', {}); return o.get('underruns'), o.get('overflow_drops')
 
-reach('film', lambda: screen() == 3, keys='START', limit=200)
-reach('menu', lambda: screen() == 4, keys='START', limit=60); frames(90); press('START', after=120)
+reach('menu', lambda: screen() == 4, keys='START', limit=200); frames(90); press('START', after=120)
 reach('fight', lambda: screen() == 8, keys='CROSS', limit=200)
 pid = subprocess.run(['lsof', '-nP', '-iTCP:4384', '-sTCP:LISTEN', '-t'], capture_output=True, text=True).stdout.split()[0]
 start = time.time(); minute = 0; f0, t0 = frame(), time.time(); g0 = gaps(); still, before = 0, None
