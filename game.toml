@@ -37,6 +37,9 @@ strict = true
 window_title = "Tekken 3 Recompiled"
 memcard_dir = "saves"
 overlay_cache = true
+# The match and menu code of TEKKEN3.BNS is loaded at 0x800B0510 and 0x800B8E78, inside the boot program's own range (its BSS ends at
+# 0x800B0510, crt0 at 0x80079C58): without this it would be taken for stale static code and interpreted. tools/make_overlay_recipe.py.
+overlay_region_floor = "0x000B0510"
 
 [video]
 renderer = "opengl"

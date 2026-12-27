@@ -1,0 +1,123 @@
+{
+ "schema": "psxrecomp AOT methods v1",
+ "game_id": "SCES-01237",
+ "_comment": [
+  "Tekken 3 PAL (SCES-01237). Written by tools/make_overlay_recipe.py, which says what each number is."
+ ],
+ "disc_hashes": {
+  "sha256": "f20a200eaaf276986fe11f1ba2f1316eb2c0c46ae5da9870d47e9bb01baa1f90"
+ },
+ "checks": [
+  {
+   "method": "words",
+   "file": "TEKKEN3/SCES_012.37",
+   "file_offset": "0x800",
+   "base": "0x80010000",
+   "values": {
+    "0x80052B80": "0x24840510",
+    "0x80052BAC": "0x24848E78"
+   }
+  }
+ ],
+ "cross_image_call_roots": true,
+ "images": [
+  {
+   "method": "fixed_address_extents",
+   "allow_missing": true,
+   "extents": [
+    {
+     "file": "TEKKEN3/TEKKEN3.BNS",
+     "file_offset": "0x28E000",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0x4448",
+     "sha256": "2d130bf4b243ed0fcd996259a0b7d149d7b46e8b9c00dff32a83a0dcc4cdd8ba",
+     "load_addr": "0x800B0510"
+    },
+    {
+     "file": "TEKKEN3/TEKKEN3.BNS",
+     "file_offset": "0x292800",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0x8638",
+     "sha256": "ddc113f2c6f5f2d3c147b5d1bc7faf866485c259c03806314c4d1a41cd4c43ab",
+     "load_addr": "0x800B0510"
+    },
+    {
+     "file": "TEKKEN3/TEKKEN3.BNS",
+     "file_offset": "0x29B000",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0x5DB8",
+     "sha256": "cfce0f195b1c8e9e57070ee9b28a0eb7255d478c716cf49f14ddb37ad30693f1",
+     "load_addr": "0x800B0510"
+    },
+    {
+     "file": "TEKKEN3/TEKKEN3.BNS",
+     "file_offset": "0x2A1000",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0x5A50",
+     "sha256": "a23e2204a223844babd58a07d3ad46d92a593f8c42e5de870231211ddb959047",
+     "load_addr": "0x800B0510"
+    },
+    {
+     "file": "TEKKEN3/TEKKEN3.BNS",
+     "file_offset": "0x0",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0x1C874",
+     "sha256": "bfc635a8cfb8007e9a2963a5961a039b95241c4e7a38b08ac8482ae3553831a1",
+     "load_addr": "0x800B8E78"
+    },
+    {
+     "file": "TEKKEN3/TEKKEN3.BNS",
+     "file_offset": "0x2A7000",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0x5758C",
+     "sha256": "b635c114b62d56d109f855e9f9ac81ca74608816d3660f29e3e8f2327ea501f7",
+     "load_addr": "0x800B8E78"
+    },
+    {
+     "file": "TEKKEN3/TEKKEN3.BNS",
+     "file_offset": "0x318800",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0x29D20",
+     "sha256": "1516eb445ea5a3934438f9d89307a466eb51406065b685ddffab7a5f9aa53a6b",
+     "load_addr": "0x800B8E78"
+    },
+    {
+     "file": "TEKKEN3/TEKKEN3.BNS",
+     "file_offset": "0x35E800",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0xA878",
+     "sha256": "d1e62b1fa7169dfbae92d43fc349949502103bd32103dbf1a0524393de8a8388",
+     "load_addr": "0x800B8E78"
+    },
+    {
+     "file": "TEKKEN3/TEKKEN3.BNS",
+     "file_offset": "0x238E800",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0x4D2DC",
+     "sha256": "71b9fd7c68e6c4ca61110333a98737adff10ecdd873739ec26f089f27726b2b8",
+     "load_addr": "0x800B8E78"
+    },
+    {
+     "file": "TEKKEN3/TEKKEN3.BNS",
+     "file_offset": "0x241A000",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0x395E8",
+     "sha256": "2afbc18fb9e1e5d733eac872edb03a86352ee3ab8ce2d9571f528706b5057a9a",
+     "load_addr": "0x800B8E78"
+    }
+   ]
+  }
+ ],
+ "static_output": "generated/overlays_static.c",
+ "expected_records": 10
+}
