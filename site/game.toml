@@ -28,9 +28,9 @@ windows = []
 linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang"]
 
 [build]
-time = ""
+time = "a little over 2 minutes"
 memory = ""
-measured_on = ""
+measured_on = "Mac mini M4, 2026-12-27"
 
 [systems]
 macos = "played"
@@ -68,7 +68,7 @@ action = "Right punch"
 
 [[controls]]
 pad = "Cross"
-action = "Left kick; choose in the menus"
+action = "Left kick; choose your fighter and in the option menus"
 
 [[controls]]
 pad = "Circle"
@@ -76,7 +76,7 @@ action = "Right kick"
 
 [[controls]]
 pad = "Start"
-action = "Start, pause"
+action = "Open the title menu and choose a mode, pause"
 
 [[status]]
 area = "Title, menus, and a fight in arcade, VS, team battle, time attack, survival, Tekken Force and practice"

@@ -12,11 +12,11 @@ the European ones, checked on our disc.
 - Screen state (0x800AE1CC): 3 film and title, 4 menu, 9 fighter choice, 11 VS screen, 8 fight, 5 option menu.
 - START opens the menu and chooses there; CROSS does nothing on the title.
 - Picture: film 256x240 24 bits; menu, fighter choice and fight 368x480 interlaced. No combing in the pictures taken.
-- Speed, engine a9deef1e (PAL interlaced field of 312.5 lines, branch not yet in the common engine): fight 3,513 VBlanks in
-  70.3 s = 49.99 a second; film 1,510 in 30.4 s = 49.74. A console's rates are 49.99 interlaced and 49.75 progressive. With
-  64014b5e the fight ran at 49.75, 0.5 % slow.
-- Sound, dummy driver: 0 gaps in both windows; the device takes less than real time and drops the rest. Not measured on a
-  real device.
+- Speed, engine f33b5dde (PAL interlaced field of 312.5 lines), the kit set up from the disc: fight 3,515 VBlanks in
+  70.3 s = 49.99 a second; opening film 1,514 in 30.4 s = 49.75. A console's rates are 49.99 interlaced and 49.75 progressive.
+  With 64014b5e, without the interlaced rate, the fight ran at 49.75, 0.5 % slow.
+- Sound, dummy driver: 0 gaps in both windows; the device takes less than real time and drops the rest.
+- Kit set up as a player on the Mac mini (generate, then rebuild): 2 min 14 s; the folder is 1.4 GB, `build-release` 286 MB.
 - Memory card (f33b5dde): ROUND TIME moved to 50 s, MEMORY CARD SAVE answered "SAVE OK!", the card holds
   BESCES-01237TEKKEN-3; after a new start the value was still 50 s before any press (the game loads its file by itself), and
   MEMORY CARD LOAD answered "LOAD OK!".
@@ -62,6 +62,9 @@ the European ones, checked on our disc.
 9. Not looked at yet: pictures without a TIM header, and packed streams inside other members.
 10. Only the engine's counter in the running game will say what is drawn without HD.
 
+HD textures are not part of 0.1.0. They are planned for 0.2.0, with the tool shared with the other ports; this game then needs
+only its own reader for this disc.
+
 ## Commands
 
 Heavy jobs go one at a time through `tools/heavy_lock.sh`. Debug port 4384. The disc is read from `ISO/`, which git ignores.
@@ -73,3 +76,8 @@ tools/heavy_lock.sh tekken3-build tools/run/build.sh
 tools/heavy_lock.sh tekken3-route tools/run/run.sh build-release tools/run/route_first_fight.py
 tools/heavy_lock.sh tekken3-route tools/run/run.sh build-release tools/run/route_options.py
 ```
+
+The other scripts in `tools/run/` take the same form: `route_mode.py`, `route_card.py`, `route_save.py`, `route_measure.py`,
+`soak.py <minutes>`, `film.py <folder>` (with `PSX_X_DEBUG_PAUSE=1`). `tools/run/kit.sh` makes the macOS kit here
+(`compile`, `pack <folder>`, `setup <disc.cue>`), and `tools/run/sound_job.sh <built folder>` measures sound on a real device at
+volume 0.
