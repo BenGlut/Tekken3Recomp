@@ -37,7 +37,7 @@ if WHAT == 'make':
         for _ in range(i): press('RIGHT', after=12)
         shot(f'opponent-{i}'); press('CROSS', after=60)
         reach(f'fight-{i}', lambda: u16(SCREEN) == 8, keys='CROSS', limit=120)
-        frames(350); press('CROSS', after=150); shot(f'stage-{i}'); state('save', 7)   # CROSS closes the practice menu (1P FREESTYLE)
+        frames(350); press('CROSS', after=90); press('CROSS', after=200); shot(f'stage-{i}'); state('save', 7)   # 1P FREESTYLE, then OK: no menu left
         f = slot_file(7); shutil.copy(f, f'{FOLDER}/stage-{i}.pst'); open(f'{FOLDER}/slot-path.txt', 'w').write(os.path.relpath(f, W))
         r = call('screenshot_hires', path=f'{FOLDER}/stage-{i}.png')
         if not r.get('ok'): fail(f'no picture of stage {i}: {r}')
@@ -55,7 +55,8 @@ else:
             f0, t0 = frame(), time.time()
             while time.time() - t0 < seconds: fight_on()
             return round((frame() - f0) / (time.time() - t0), 2)
-        start(); g0 = gaps(); speed = pace(15); g1 = gaps(); shot(f'measured-{i}')
+        start(); g0 = gaps(); speed = pace(15); g1 = gaps()
+        call('screenshot_hires', path=f'{FOLDER}/measured-{i}.png')            # the picture that shows the measure was a fight
         row = dict(stage=i, vblanks_per_s=speed, gaps=g1[0] - g0[0], dropped=g1[1] - g0[1], screen=u16(SCREEN))
         open(f'{FOLDER}/stages.jsonl', 'a').write(json.dumps(row) + '\n'); say('STAGE', row)
 report()
