@@ -2,7 +2,7 @@
 """music_check.py <folder of music.py> <track 1 .bin of the disc>: is the music of a fight as loud as on the disc?
 The music is streamed from TEKKEN3.XAS (XA-ADPCM). This decodes the same sectors again with a small decoder written from the public documentation (psx-spx), finds the
 same moment in what the game received, compares the two levels, then checks that the sound chip's output is voices + music x the game's own volumes. Taken from the Gran Turismo 2 port."""
-import array, json, math, sys, wave
+import array, json, math, sys, wave, zlib
 D, BIN = sys.argv[1:3]; s = json.load(open(f'{D}/state.json')); lba = s['cd']['last_sector']['lba']; want = (s['cd']['filter_file'], s['cd']['filter_channel'])
 def tap(n): w = wave.open(f'{D}/tap{n}.wav'); a = array.array('h', w.readframes(w.getnframes())); return a[0::2], a[1::2]      # left, right
 db = lambda *x: 10 * math.log10(max(sum(v * v for c in x for v in c) / sum(map(len, x)), 1e-6)) - 20 * math.log10(32768); F = [(0, 0), (60, 0), (115, -52), (98, -55)]
@@ -33,8 +33,19 @@ for v in a: e.append(e[-1] + v * v)
 near = 16 * max(range(len(a) - len(b)), key=lambda k: dots(a, b, len(b), 1, k) / math.sqrt(e[k + len(b)] - e[k] + 1))
 at = max(range(max(0, near - 40), near + 40), key=lambda k: dots(disc[0], mid[0], 40000, 1, k)); same = tuple(c[at:at + Z - A] for c in disc)
 like = sum(x * y for p, q in zip(same, mid) for x, y in zip(p, q)) / math.sqrt(sum(x * x for p in same for x in p) * sum(x * x for p in mid for x in p))
-print(f'music: on the disc {db(*same):.2f} dB, received by the game {db(*mid):.2f} dB, likeness {like:.4f}')
+def drive_volume():                               # the CD drive's own volume matrix (0x80 = as on the disc), in the saved state
+    d = open(f'{D}/state.pst', 'rb').read()
+    for i in range(len(d) - 2):
+        if d[i] == 0x78 and d[i + 1] in (0x01, 0x5e, 0x9c, 0xda):
+            try: o = zlib.decompressobj().decompress(d[i:])
+            except zlib.error: continue
+            j = o.find(b'CDF5')
+            if j >= 0: return list(o[j + 8:j + 12])        # applied: left to left, left to right, right to left, right to right
+    sys.exit('FAILED: no drive volume in the saved state')
+vol = drive_volume(); assert vol[1] == vol[2] == 0 and vol[0] == vol[3], vol; drive = 20 * math.log10(vol[0] / 128)
+gain = sum(x * y for p, q in zip(same, mid) for x, y in zip(p, q)) / sum(x * x for p in same for x in p)
+print(f'music: on the disc {db(*same):.2f} dB, received by the game {db(*mid):.2f} dB, likeness {like:.4f}, gain {gain:.4f}; the game set the drive to {vol[0]}/128 = {drive:.2f} dB')
 g = s['spu']      # main_l and main_r are shown as half of their value (spu_debug_info); the sum is cut to 16 bits before the main volume (psx-spx)
 pred = [[max(-32768, min(32767, v + m * g['cd_' + c] / 32768)) * g['main_' + c] / 16384 for v, m in zip(tap(3)[k], cd[k])] for k, c in enumerate('lr')]; o, host = tap(0), tap(2)
 print(f"volumes main {g['main_l']} {g['main_r']} music {g['cd_l']} {g['cd_r']}; voices + music x volumes {db(*pred):.2f} dB, the chip's output {db(*o):.2f} dB, to the speakers {db(*host):.2f} dB")
-sys.exit(0 if like > .95 and abs(db(*same) - db(*mid)) < .5 and abs(db(*pred) - db(*o)) < 1 and abs(db(*o) - db(*host)) < 1 else 'FAILED: more than 1 dB apart, or not the same music')
+sys.exit(0 if like > .95 and abs(db(*same) + drive - db(*mid)) < .5 and abs(db(*pred) - db(*o)) < 1 and abs(db(*o) - db(*host)) < 1 else 'FAILED: more than 1 dB apart, or not the same music')

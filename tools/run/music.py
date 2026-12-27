@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """music.py: in an arcade fight, 6 s of what each stage of the sound gives (logs/music/tap*.wav: 0 the sound chip's output, 1 the music
-from the disc, 2 to the speakers, 3 the 24 voices), and the place on the disc. For music_check.py. Start it through run.sh with
+from the disc, 2 to the speakers, 3 the 24 voices), the place on the disc, and a saved state (slot 5) that holds the volume the game
+set on the CD drive. For music_check.py. Start it through run.sh with
 PSX_X_DEBUG_PAUSE=1. Taken from the Gran Turismo 2 port."""
-import json, os
+import glob, json, os, shutil, time
 from steps import *
 
 SCREEN = 0x800AE1CC
@@ -16,3 +17,8 @@ def tap(t, start, n): return call('audio_wav', tap=t, path=f'{D}/tap{t}.wav', st
 for t in range(4): print(t, tap(t, tap(t, 0, 1)['tap_total'] - N, N))
 print({k: st[k] for k in ('main_l', 'main_r', 'cd_l', 'cd_r')}, cd['last_sector'], 'file', cd['filter_file'], 'channel', cd['filter_channel'])
 print('screen', u16(SCREEN))
+r = call('savestate', slot=5, op='save'); call('step', frames=2, wait=True)
+for _ in range(400):
+    if not call('savestate_status').get('pending'): break
+    time.sleep(0.05)
+shutil.copy(glob.glob(f'{W}/saves-test/*/state_*_slot05.pst')[0], f'{D}/state.pst')
