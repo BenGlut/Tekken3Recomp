@@ -1,10 +1,25 @@
 # Tekken 3 (Europe (PAL)): notes
 
-"Read" means read in the code or on the disc; nothing here was seen in a running game yet, unless it says so.
+"Read" means read in the code or on the disc; "Run" means seen in the running game (Mac mini M4, hidden window, 2026-12-27).
 
 Helped by (read, nothing copied): SomeoneIsWorking/tekken3-decomp, psxports/Tekken3-xport and xan1242/Tek3Ex (MIT, US and JP
 versions): archive table, overlay slots, LZ code. ai-tdd-labs/tekken3-psxrecomp-macos (notes of a first start). Addresses above are
 the European ones, checked on our disc.
+
+## Run (Mac mini, hidden window, the disc as it is)
+
+- Seen: opening film, title menu, fighter choice, VS screen, fights against Nina and Lei, "Continue", option menu.
+- Screen state (0x800AE1CC): 3 film and title, 4 menu, 9 fighter choice, 11 VS screen, 8 fight, 5 option menu.
+- START opens the menu and chooses there; CROSS does nothing on the title.
+- Picture: film 256x240 24 bits; menu, fighter choice and fight 368x480 interlaced. No combing in the pictures taken.
+- Speed: 3,499 VBlanks in 70.3 s = 49.75 a second while interlaced. The engine has no interlaced PAL rate (a console draws
+  about 50.0), so this is about 0.5 % slow: an engine matter, open.
+- Sound, dummy driver: 0 gaps; 66.1 s taken by the device in 70.3 s, the rest dropped. Not measured on a real device.
+- Unknown dispatches 0; 12 instructions interpreted with the ten code members translated.
+- CD: no command 0x11 (GetlocP) on the routes so far (film, menu, fighter choice, fight, options).
+- Option menu: game option, button configuration, records, display adjust, memory card, exit. No language line there; the
+  game option page was not opened.
+- Title menu, around arcade: practice, option, arcade, VS, team battle. The others not seen yet.
 
 ## Disc
 
@@ -43,5 +58,6 @@ Start one only if the one before ended with 0.
 ```bash
 tools/heavy_lock.sh tekken3-gen tools/run/generate.sh
 tools/heavy_lock.sh tekken3-build tools/run/build.sh
-tools/heavy_lock.sh tekken3-first tools/run/run.sh build-release tools/run/first_run.py
+tools/heavy_lock.sh tekken3-route tools/run/run.sh build-release tools/run/route_first_fight.py
+tools/heavy_lock.sh tekken3-route tools/run/run.sh build-release tools/run/route_options.py
 ```
