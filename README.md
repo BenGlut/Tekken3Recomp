@@ -1,21 +1,231 @@
-# Tekken 3 Recompiled
+<h1 align="center">Tekken 3 Recompiled</h1>
 
-Tekken 3 for the PlayStation (Europe (PAL), disc SCES-01237), translated to native code for macOS, Windows and Linux with
-[psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp).
+<p align="center">
+  <b>The PlayStation version of Tekken 3, running as a native program on your computer.</b><br>
+  The console's own speed, no BIOS to find. Built from <i>your own</i> disc.
+</p>
 
-**Early work: there is nothing to download, and the game was not started yet.** [NOTES.md](NOTES.md) says what is known.
+<p align="center">
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tekken-3/"><img src="docs/readme/site.svg" width="460" alt="Visit the game page: videos, features and install guide"></a>
+</p>
 
-You need your own copy of the game. No code, picture or sound from the disc is stored here: the game is built on your computer from your
-own disc image, a `.cue` file with **all** its 3 `.bin` files (the music is on 2 of them).
+<p align="center">
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tekken-3/install/macos/"><img src="docs/readme/macos.svg" height="44" alt="Install on macOS"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tekken-3/install/windows/"><img src="docs/readme/windows.svg" height="44" alt="Install on Windows"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tekken-3/install/linux/"><img src="docs/readme/linux.svg" height="44" alt="Install on Linux"></a>
+  <a href="https://discord.gg/Ad9BwSzctP"><img src="docs/readme/discord.svg" height="44" alt="Join the Discord"></a>
+</p>
 
-## Build from source (not tested yet)
+<p align="center">
+  <a href="https://github.com/BenGlut/Tekken3Recomp/releases/latest"><img src="https://img.shields.io/github/v/release/BenGlut/Tekken3Recomp?label=version&color=ffbe3c" alt="Latest version"></a>
+  <a href="https://github.com/BenGlut/Tekken3Recomp/releases"><img src="https://img.shields.io/github/downloads/BenGlut/Tekken3Recomp/total?color=555" alt="Downloads"></a>
+</p>
+
+<p align="center">
+  <img src="docs/readme/hero.webp" alt="An arcade fight recorded from this port" width="640">
+</p>
+
+<p align="center"><sub>Recorded from this port at internal resolution 4x, played by a script.</sub></p>
+
+<div align="center">
+
+| <img src="docs/readme/start.svg" width="36" height="36" alt=""> | <img src="docs/readme/speed.svg" width="36" height="36" alt=""> | <img src="docs/readme/played.svg" width="36" height="36" alt=""> | <img src="docs/readme/region.svg" width="36" height="36" alt=""> |
+|:---:|:---:|:---:|:---:|
+| **No BIOS to find** | **Original speed** | **Music from your disc** | **English (PAL)** |
+
+</div>
+
+> [!IMPORTANT]
+> **You need your own copy of the game.** This project contains no game code or data
+> from the disc. The game is built on your computer from your disc image.
+
+## Contents
+
+- [What it looks like](#what-it-looks-like)
+- [What works](#what-works)
+- [Play in four steps](#play-in-four-steps)
+- [Controls](#controls)
+- [Troubleshooting](#troubleshooting)
+- For developers: [build from source](#build-from-source), [framework](#framework), [repository layout](#repository-layout)
+- [Credits](#credits), [license](#license) and [legal](#legal)
+
+## What it looks like
+
+| | | |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/title.jpg" alt="The title menu: arcade mode chosen"> | <img src="docs/screenshots/select.jpg" alt="The choice of a fighter"> | <img src="docs/screenshots/fight-1.jpg" alt="Xiaoyu jumps at Lei in a street of Hong Kong"> |
+| <img src="docs/screenshots/fight-2.jpg" alt="Xiaoyu and Jin in front of a painted screen"> | <img src="docs/screenshots/stage.jpg" alt="Xiaoyu kicks Hwoarang in front of a temple"> | <img src="docs/screenshots/fight-3.jpg" alt="Nina kicks high at Xiaoyu"> |
+
+<p align="center"><sub>Pictures from this port, at internal resolution 4x.</sub></p>
+
+## What works
+
+| | | |
+|---|---|---|
+| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Played** | The opening film, the title menu, and a first fight in arcade, VS, team battle, time attack, survival, Tekken Force and practice. 30 minutes of arcade fights without a stop at internal resolution 4x, up to stage 4. All driven by a script on the macOS kit. The last stages, the endings and unlocked fighters are not played |
+| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The speed of the European console: 49.99 pictures a second in the fights at internal resolution 4x, the default (Mac mini M4); 49.75 in the opening film |
+| <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Response** | In the option menu the picture answers a button 3 pictures later (60 ms). Not measured with a real pad and screen |
+| <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Memory card** | Options saved on the card are there again after a restart; the game loads them by itself |
+| <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Language** | English only, like the European disc |
+| <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
+| <img src="docs/readme/i-systems.svg" width="24" height="24" alt=""> | **Not yet** | HD textures and widescreen are not in this version |
+
+This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, and a real controller
+is not tested. Tell us how far you get: open an issue with your system and the place in the game.
+
+## Play in four steps
+
+### 1. Download the game for your system
+
+| macOS | Windows | Linux |
+|:---:|:---:|:---:|
+| Apple Silicon (M1 or newer) | Windows 10 / 11, 64-bit | x64 |
+| `…-macos-arm64.zip` | `…-windows-x64.zip` | `…-linux-x64.zip` |
+| Set up from the disc and played by a script | Built; its setup window starts on a test machine. Not played | Built. Not played |
+
+All three are on the latest release page. Unzip yours into a folder of its own, for example `Documents/Tekken 3`.
+
+### 2. Have your disc image ready
+
+You need the **European (PAL) disc, SCES-01237**, as a `.cue` file with **all 3 `.bin` files** beside it: tracks 2 and 3 are
+audio. To make an image from your own disc, use [redumper](https://github.com/superg/redumper) with a CD drive.
+
+### 3. Install the build tools (once)
+
+The game is compiled on your computer, so it needs a C compiler and a few tools.
+
+| System | What to do |
+|---|---|
+| **macOS** | Open **Terminal** and run the two lines below. The first one opens an Apple installer: click *Install*. The second needs [Homebrew](https://brew.sh). |
+| **Windows** | Nothing: the kit fetches its own tools. |
+| **Linux** | Install `cmake`, `ninja`, `python3` (3.11 or newer) and `gcc`/`g++` (or `clang`) from your package manager. |
 
 ```bash
-git clone --recursive <this repository>
+xcode-select --install
+```
+
+```bash
+brew install cmake ninja python
+```
+
+### 4. Start the game and let it build itself
+
+1. In the folder you unzipped, open **`Tekken_3`** (`Tekken_3.exe` on Windows).
+2. In the setup window, click **Browse Disc** and choose your `.cue` file. Leave the BIOS as it is.
+3. Click **Generate & rebuild…** and wait: a little over 2 minutes on a Mac mini M4. Keep 2 GB of disk free.
+4. The launcher opens by itself. Click **Confirm BIOS and Disc**, then **▶ PLAY**.
+
+Press **Start** (`Enter`) to leave the opening film and open the title menu, and again to choose a mode. Cross does nothing on
+the title menu.
+
+Your saves are the memory card files in the folder you unzipped: in **`saves`**, or in **`build-release/saves`** if you changed
+settings in the setup window. Keep a copy of them before you change version. Nothing else is recorded unless you turn it on in the
+launcher's **Mods** page.
+
+> [!TIP]
+> **macOS says the app "cannot be opened" or "is damaged"?** The download is not signed by Apple. In Terminal, run this once
+> on the folder you unzipped (adjust the path), then open the game again:
+> ```bash
+> xattr -dr com.apple.quarantine "$HOME/Documents/Tekken 3"
+> ```
+
+## Controls
+
+The buttons of the original pad, on the keyboard:
+
+| Pad | Key | In the game |
+|:---:|:---:|---|
+| D-pad | Arrow keys | Move, jump, crouch |
+| Square | `Z` | Left punch |
+| Triangle | `A` | Right punch |
+| Cross | `X` | Left kick; choose your fighter and in the option menus |
+| Circle | `S` | Right kick |
+| L1, R1, L2, R2 | `Q`, `W`, `E`, `R` | The buttons you give them in the game's options |
+| Start | `Enter` | Open the title menu and choose a mode, pause |
+
+Every key can be changed in the launcher's **Controller** page. A second player needs a second pad or keys of their own,
+set there; the menu skips VS mode while only one pad is plugged in.
+
+## Troubleshooting
+
+<details>
+<summary><b>The build does not accept my disc</b></summary>
+
+Only the European version, SCES-01237, is supported. Choose the `.cue` file, not a `.bin`, and keep all 3 `.bin` files in the
+same folder, with their names unchanged.
+</details>
+
+<details>
+<summary><b>"No module named 'tomllib'", or the setup stops at once</b></summary>
+
+Python is too old: it must be 3.11 or newer, and the one that comes with macOS is not. Install a newer one with
+`brew install python`, then open the game from a new Terminal window. `python3 --version` shows which one is used.
+</details>
+
+<details>
+<summary><b>VS mode cannot be chosen</b></summary>
+
+The title menu skips it while only one pad is plugged in, as on the console: set a second player in the launcher's
+**Controller** page.
+</details>
+
+<details>
+<summary><b>Still stuck?</b></summary>
+
+Open an issue with your system, the step where it stops and the last lines shown in the terminal.
+</details>
+
+## Build from source
+
+The kit is the simple way to play. To work on the project, with the tools of step 3:
+
+```bash
+git clone --recursive https://github.com/BenGlut/Tekken3Recomp
+```
+
+```bash
+cd Tekken3Recomp
+```
+
+```bash
 python3 psxrecomp/psxrecomp_cli.py generate --config game.toml --project-root . --disc "path/to/your disc.cue"
+```
+
+```bash
 python3 psxrecomp/psxrecomp_cli.py rebuild --config game.toml --project-root . --build-dir build-release --exe-basename Tekken_3
 ```
 
-It needs a C and C++ compiler, CMake, Ninja and Python 3.11 or newer.
+## Framework
 
-Unofficial fan project. Tekken 3 belongs to its owners. Licence: [LICENSE](LICENSE).
+The game's MIPS code is translated to C ahead of time by [psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp), then
+compiled for your computer. The launcher is [recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui).
+[NOTES.md](NOTES.md) explains how the disc and the game are laid out.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `game.toml`, `seeds/`, `aot/` | Configuration of the game, its functions, and the recipe for its code loaded from the disc |
+| `tools/` | Checks, the scripts that play the game, measures |
+| `packaging/`, `scripts/` | How the kits are made |
+| `psxrecomp/`, `recomp-ui/` | Framework submodules |
+| [`NOTES.md`](NOTES.md) | How the game works, what was found on the disc |
+
+## Credits
+
+- **[psxrecomp and recomp-ui](https://github.com/RetroPortingToolKit)**: the recompiler, the runtime and the launcher.
+- **[OpenBIOS](https://github.com/grumpycoders/pcsx-redux/tree/main/src/mips/openbios)** of the PCSX-Redux project (MIT): the free PlayStation BIOS.
+- **[PSX-SPX](https://psx-spx.consoledev.net/)**: how the console behaves.
+- Who studied this game before us, on the American and Japanese versions; we read their work to find the archive and the code
+  parts faster, and copied nothing from it: [tekken3-decomp](https://github.com/SomeoneIsWorking/tekken3-decomp),
+  [Tekken3-xport](https://github.com/psxports/Tekken3-xport), [Tek3Ex](https://github.com/xan1242/Tek3Ex) (MIT), and the notes of
+  [tekken3-psxrecomp-macos](https://github.com/ai-tdd-labs/tekken3-psxrecomp-macos).
+
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE) for this project's own work. The submodules keep their own licenses.
+
+## Legal
+
+This is an unofficial fan project, not affiliated with or endorsed by Namco, Bandai Namco or Sony. Names and pictures
+belong to their owners. No game data is distributed here: use a disc you own, and keep the built game for yourself.
