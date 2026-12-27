@@ -35,6 +35,8 @@
 
 **Languages in the game:** 🇬🇧 English
 
+**The disc you need:** `Tekken 3 (Europe, Australia)`, reference SCES-01237. The reference is printed on the disc and on its box.
+
 </div>
 
 > [!IMPORTANT]
