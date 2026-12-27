@@ -17,6 +17,12 @@ the European ones, checked on our disc.
   64014b5e the fight ran at 49.75, 0.5 % slow.
 - Sound, dummy driver: 0 gaps in both windows; the device takes less than real time and drops the rest. Not measured on a
   real device.
+- Memory card (f33b5dde): ROUND TIME moved to 50 s, MEMORY CARD SAVE answered "SAVE OK!", the card holds
+  BESCES-01237TEKKEN-3; after a new start the value was still 50 s before any press (the game loads its file by itself), and
+  MEMORY CARD LOAD answered "LOAD OK!".
+- A new picture every VBlank in a fight (the display is set once a VBlank): the game already draws 50 pictures a second.
+- Button to picture, option menu: 3 VBlanks in 8 tries out of 8 (60 ms at 50 a second); the host adds 0.3 ms from reading
+  the pad to the swap (median of 600 pictures). Not measured in a fight, nor with a real screen or pad.
 - Unknown dispatches 0; 12 to 348 instructions interpreted in a run, under 0.001 %, with the ten code members translated.
 - CD: no command 0x11 (GetlocP) on the routes so far (film, menu, fighter choice, fight, options).
 - Option menu: game option, button configuration, records, display adjust, memory card, exit. Game option: difficulty, fight
