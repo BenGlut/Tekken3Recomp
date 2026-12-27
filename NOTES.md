@@ -26,6 +26,8 @@ the European ones, checked on our disc.
   30 minutes above ran at the console's resolution.
 - At 4x (kit, Mac mini): 30 minutes of arcade, 16 fights, up to stage 4, 49.97 to 49.99 pictures a second each minute, 0 sound
   gaps, 0 unknown dispatches, no GetlocP, memory 646 to 762 MB. A 30 s fight of the film: 1,500 VBlanks in 30.0 s = 49.99, 660 MB.
+- Real sound device at 4x (MacBook Pro, Apple M1, volume 0, 5 minutes of arcade): 0 gaps, 0 samples dropped, about 60 s of sound
+  taken each minute, 49.98 to 49.99 pictures a second, memory 688 MB at most.
 - Pictures and film (`IR=4x`, `screenshot_hires`): 1472x1920, scaled to 4:3. No combing seen on moving limbs: each picture is
   one whole drawn frame. The film's fight replayed from its save state ends on the same picture byte for byte, and its sound
   is the same as the first take's, byte for byte.
