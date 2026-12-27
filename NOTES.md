@@ -17,9 +17,13 @@ the European ones, checked on our disc.
 - Sound, dummy driver: 0 gaps; 66.1 s taken by the device in 70.3 s, the rest dropped. Not measured on a real device.
 - Unknown dispatches 0; 12 instructions interpreted with the ten code members translated.
 - CD: no command 0x11 (GetlocP) on the routes so far (film, menu, fighter choice, fight, options).
-- Option menu: game option, button configuration, records, display adjust, memory card, exit. No language line there; the
-  game option page was not opened.
-- Title menu, around arcade: practice, option, arcade, VS, team battle. The others not seen yet.
+- Option menu: game option, button configuration, records, display adjust, memory card, exit. Game option: difficulty, fight
+  count, round time, character change at continue, guard damage, select cursor hold, quick select, BGM, speaker out. No
+  language line: the game is in English only.
+- Title menu, from arcade downwards: arcade, VS (skipped while only one pad is plugged in), team battle, time attack,
+  survival, Tekken Force, practice, option. Theatre and Tekken Ball are not there on a fresh card.
+- A fight reached (screen 8) in arcade, time attack, survival, Tekken Force and practice; team battle stops on screen 10 (team
+  choice) until the team is full. 0 unknown dispatches and no GetlocP in any of them.
 
 ## Disc
 
