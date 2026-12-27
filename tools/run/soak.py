@@ -24,7 +24,8 @@ def screen():
     return m
 
 def gaps():
-    o = call('audio_stats').get('out', {}); return o.get('underruns'), o.get('overflow_drops')
+    a = call('audio_stats'); o = a.get('out', {}); h = next(t for t in a['taps'] if t['name'] == 'host')
+    return o.get('underruns'), o.get('overflow_drops'), h['frames']
 
 reach('menu', lambda: screen() == 4, keys='START', limit=200); frames(90); press('START', after=120)
 reach('fight', lambda: screen() == 8, keys='CROSS', limit=200)
@@ -45,7 +46,7 @@ while time.time() - start < MINUTES * 60:
         rss = int(subprocess.run(['ps', '-o', 'rss=', '-p', pid], capture_output=True, text=True).stdout or 0) // 1024
         new = pixels(shot(f'minute-{minute}')); still = still + 1 if same(before, new, 0.01) else 0; before = new
         row = dict(minute=minute, screen=screen(), vblanks_per_s=round((f1 - f0) / (t1 - t0), 2), gaps=g1[0] - g0[0],
-                   dropped=g1[1] - g0[1], rss_mb=rss, fights=fights, unknown=call('dispatch_stats').get('miss_total'), getlocp=getloc)
+                   dropped=g1[1] - g0[1], host_s=round((g1[2] - g0[2]) / 44100, 1), rss_mb=rss, fights=fights, unknown=call('dispatch_stats').get('miss_total'), getlocp=getloc)
         open(f'{W}/logs/soak.jsonl', 'a').write(json.dumps(row) + '\n'); say('SOAK', row)
         if still >= 2: fail('the picture did not change for three minutes')
         f0, t0, g0 = f1, t1, g1
