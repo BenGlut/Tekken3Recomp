@@ -1,1 +1,14 @@
-Not released yet. The release workflow stops while this line is here: TO CHECK
+Tekken 3 for the PlayStation (Europe (PAL), SCES-01237), running as a native program.
+
+First public version.
+
+- You build it from your own disc image (.cue and 3 .bin files). No game data is included.
+- No BIOS file to find: the free OpenBIOS is built in.
+- The console's own speed, about 50 pictures a second, drawn at internal resolution 4x by default.
+- Arcade, VS, team battle, time attack, survival, Tekken Force, practice and options; saves on the memory card.
+
+Tested by a script on macOS (Apple Silicon), from the kit set up with a disc image: the menus, a first fight in each mode, a
+save and a load on the memory card, and 30 minutes of arcade fights without a stop at internal resolution 4x.
+
+Not tested: a real controller, later stages and endings, Theatre, Tekken Ball, unlocked fighters, Windows and Linux in play.
+No person has played it yet.

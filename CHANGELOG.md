@@ -11,6 +11,7 @@ First public version.
   this game), 49.75 in the opening film.
 - Arcade, VS, team battle, time attack, survival, Tekken Force, practice and option modes.
 - The memory card works; the free OpenBIOS is built in.
+- Drawn at internal resolution 4x by default.
 - Nothing is recorded while you play.
 
 ## 0.0.1 - not released

@@ -22,6 +22,13 @@ the European ones, checked on our disc.
 - 30 minutes from the kit (Mac mini, `soak.py`, random moves): 17 arcade fights, up to stage 4; 49.96 to 49.99 pictures a
   second each minute, 0 sound gaps, 0 unknown dispatches, no GetlocP; 6,516 instructions interpreted of 44 billion. Memory went
   from 650 to 766 MB, more slowly at the end (15 MB in the last five minutes).
+- Internal resolution: a new player gets 4x (the framework's default; `PLAYER_VIDEO=1` in `run.sh`). The routes and the first
+  30 minutes above ran at the console's resolution.
+- At 4x (kit, Mac mini): 30 minutes of arcade, 16 fights, up to stage 4, 49.97 to 49.99 pictures a second each minute, 0 sound
+  gaps, 0 unknown dispatches, no GetlocP, memory 646 to 762 MB. A 30 s fight of the film: 1,500 VBlanks in 30.0 s = 49.99, 660 MB.
+- Pictures and film (`IR=4x`, `screenshot_hires`): 1472x1920, scaled to 4:3. No combing seen on moving limbs: each picture is
+  one whole drawn frame. The film's fight replayed from its save state ends on the same picture byte for byte, and its sound
+  is the same as the first take's, byte for byte.
 - Level of the music (`tools/run/music.py`, `music_check.py`, 6 s of an arcade fight): the music streamed from TEKKEN3.XAS,
   decoded again by a second decoder, against what the game received: likeness 1.0000, gain 0.7422. The game sets the CD
   drive's own volume to 95 of 128 in the fight, which is that gain exactly (read in a saved state). The chip's output is within

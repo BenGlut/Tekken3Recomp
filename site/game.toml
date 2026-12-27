@@ -83,7 +83,11 @@ area = "Title, menus, and a fight in arcade, VS, team battle, time attack, survi
 state = "Works, played by a script on macOS"
 
 [[status]]
-area = "Later stages, the endings, Theatre, Tekken Ball, unlocked fighters"
+area = "30 minutes of arcade fights without a stop, up to stage 4"
+state = "Works, played by a script on macOS at internal resolution 4x: no sound gap, no crash"
+
+[[status]]
+area = "Stage 5 onwards, the endings, Theatre, Tekken Ball, unlocked fighters"
 state = "Not tested yet"
 
 [[status]]
@@ -92,7 +96,7 @@ state = "Works, played by a script on macOS"
 
 [[status]]
 area = "Speed"
-state = "The console's own: 49.99 pictures a second in menus and fights, 49.75 in the opening film (Mac mini M4)"
+state = "The console's own: 49.99 pictures a second in the fights at internal resolution 4x, the default; 49.75 in the opening film (Mac mini M4)"
 
 [[status]]
 area = "Two players on one computer, a real controller"
