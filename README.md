@@ -33,6 +33,8 @@
 |:---:|:---:|:---:|:---:|
 | **No BIOS to find** | **Original speed** | **Music from your disc** | **English (PAL)** |
 
+**Languages in the game:** 🇬🇧 English
+
 </div>
 
 > [!IMPORTANT]
