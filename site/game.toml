@@ -1,0 +1,44 @@
+schema = 1
+id = "tekken-3"
+name = "Tekken 3 Recompiled"
+original = "Tekken 3"
+year = 1998
+serial = "SCES-01237"
+region = "Europe (PAL)"
+languages = ["en"]
+summary = "Tekken 3, from your own disc."
+saves = "saves` / `build-release/saves"
+after_build = ["Confirm BIOS and Disc", "PLAY"]
+
+[image]
+cue = 1
+bin = 3
+chd = false
+note = ""
+
+[exe]
+macos = "Tekken_3"
+windows = "Tekken_3.exe"
+linux = "Tekken_3"
+
+[tools]
+macos = ["xcode-select --install", "brew install cmake ninja python"]
+windows = []
+linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang"]
+
+[build]
+time = ""
+memory = ""
+measured_on = ""
+
+[systems]
+macos = "not tested"
+windows = "not tested"
+linux = "not tested"
+
+[[status]]
+area = "The whole game"
+state = "Not tested yet"
+
+[[known_issues]]
+text = "Not built or played yet."

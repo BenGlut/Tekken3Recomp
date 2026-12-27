@@ -1,0 +1,53 @@
+# Made by psxrecomp's probe_disc.py from the owner's disc (shared/new_port.py). What the study finds is added by hand, with its reason.
+
+[game]
+name = "Tekken 3"
+id = "SCES-01237"
+players = 1
+exe = "disc/TEKKEN3/SCES_012.37"
+disc = "disc/game.cue"  # placeholder; the launcher stores the player's own disc in user settings
+load_address = "0x80010000"
+entry_pc = "0x80079C58"
+text_size = "0x00126800"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Tekken 3 (Europe, Australia) (Track 1).bin"
+cue_name = "Tekken 3 (Europe, Australia).cue"
+boot_exe = "TEKKEN3/SCES_012.37"
+known_sizes = [632530416]
+known_md5 = [
+  "f50622c42b3a579a16d140e587456c1c",
+]
+known_sha1 = [
+  "d5ed4d66cd09fd2be5e67f8de33372d36137496f",
+]
+known_crc32 = [
+  "7eb2ae00",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+window_title = "Tekken 3 Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 3
+required_disc_fp = "a90bb2448f952607899854a877d864b3b2a1d30f625836ffcf4bf4a5cb0b1a2f"
