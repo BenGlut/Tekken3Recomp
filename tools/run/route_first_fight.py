@@ -25,10 +25,14 @@ def screen():
     if m != last: say('screen', m); last = m
     return m
 
+def mode_of(name):
+    g = call('gpu_state'); st = int(g.get('gpustat', '0'), 16)
+    say(name, 'picture', g.get('width'), 'x', g.get('height'), 'interlace', st >> 22 & 1, 'tall', st >> 19 & 1, '24 bits', g.get('depth24'))
+
 say('video', call('vblank_rate').get('video_standard'))
-reach('title', lambda: screen() == TITLE, keys='START', limit=200)
-reach('select', lambda: screen() == SELECT, keys='CROSS', limit=120)
-reach('fight', lambda: screen() == FIGHT, keys='CROSS', limit=200)
+reach('title', lambda: screen() == TITLE, keys='START', limit=200); mode_of('title')
+reach('select', lambda: screen() == SELECT, keys='CROSS', limit=120); mode_of('select')
+reach('fight', lambda: screen() == FIGHT, keys='CROSS', limit=200); mode_of('fight')
 for k in range(1, 5):
     frames(150); screen(); shot(f'fight-{k}')
 say('CD commands executed', dict(counts), 'missed', lost, 'GetlocP', sum(n for c, n in counts.items() if int(c, 0) == 0x11))
