@@ -10,11 +10,17 @@ disc, in tekken3_disc.py.
 
 Files read by psxrecomp: Hashes.ini + tekken3-texture-replacements/TTTTTTTT-*.png, T = CRC-32 of the picture that the game uploads.
   T-index.png     red = palette index: one picture follows every palette (flashes, fades). Pass 1 only.
-  T-PPPPPPPP.png  colours, for one palette (P = CRC-32 of the palette). It wins over T-index."""
-import os, sys, zlib
+  T-PPPPPPPP.png  colours, for one palette (P = CRC-32 of the palette). It wins over T-index.
+
+The big portraits of the fighter choice have four palettes of 64 colours, one for each strip of 64 lines. The game draws them strip by strip, and the palette that it gives for a strip cannot be told by the names above: these strips are in the engine's second
+format, replacements/texupload-*.png, named with XXH3 (xxh3.py). See strips()."""
+import os, struct, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import tekken3_disc as t3, dualpass as d
-VERSION = 1      # raise it when the pictures change: the launcher then makes the pack again
+import tekken3_disc as t3, dualpass as d, xxh3
+VERSION = 2      # raise it when the pictures change: the launcher then makes the pack again
+STRIP, BLOCK = 64, 64     # lines of a strip of a big portrait, colours of its palette
+PORTRAITS = {}            # (CRC-32 of the upload, palette): its texels, filled by collect()
+CUT = 0xFFFFFFFF          # turns that CRC into a name the game never asks for: the picture that strips() cuts
 
 def texels(t):
     """the palette indices of a picture, row by row"""
@@ -45,6 +51,11 @@ def joined(pieces, arts):
             if best: around[side] = [border(best[1], best[2], k) for k in range(d.REACH)]
         if any(around): a.around = around
 
+def striped(t):
+    """a big portrait: 8 bits a dot, indices under 64, and each strip of 64 lines takes its own 64 colours of the 256"""
+    return (t.bits == 8 and (t.words, t.h) == (63, 252) and max(t.data) < BLOCK
+            and all(any(pal[k:k + BLOCK]) for pal in t.palettes for k in range(BLOCK, 256, BLOCK)))
+
 def collect(disc, members=None, progress=None):
     """-> (arts, sheets): see dualpass.Tool. One drawing for each picture and palette of the disc."""
     arts, known, sheets, large, lone, palettes = [], {}, {}, {}, {}, {}
@@ -61,6 +72,11 @@ def collect(disc, members=None, progress=None):
             here.append(known[k])
             s = sheets.setdefault(crc, dict(w=t.words, h=h, data=t.data, put={}, index=(mode, {(0, 0, w, h): known[k]})))
             s['put'].setdefault((mode, pal), {})[0, 0, w, h] = known[k]
+            if striped(t):                                         # the drawing as the game shows it, each strip in its colours
+                k = w, h, bytes(v + BLOCK * (n // (w * STRIP)) for n, v in enumerate(px)), pal
+                if k not in known: known[k] = len(arts); arts.append(d.Art(*k, flat=False))
+                c = sheets.setdefault(crc ^ CUT, dict(w=t.words, h=h, data=t.data, put={}))
+                c['put'].setdefault((mode, pal), {})[0, 0, w, h] = known[k]; PORTRAITS[crc, pal] = t.data
         if here and w >= 96 and h >= 128: large.setdefault(i, []).append((t, here[0]))
     for pieces in large.values(): joined(pieces, arts)
     # pictures whose palette comes with another one: they keep their index picture only, which follows whatever palette the game takes
@@ -78,6 +94,38 @@ def read(source, only, say):
     return collect(disc, only and {int(v) for v in only.split(',')},
                    lambda i, n: say(.1 + .02 * i / n, 'Reading the disc: %d of %d parts' % (i, n)))
 
+def strips(folder, images):
+    """the strips of the big portraits, cut from their pictures in images -> folder/replacements. Two files a strip: P8 for an opaque draw, STP8
+    for a see-through one, where alpha 143 marks the dots that let what is behind show"""
+    out = os.path.join(folder, 'replacements'); os.makedirs(out, exist_ok=True)
+    for name in os.listdir(out):
+        if name.startswith('texupload-P8-') or name.startswith('texupload-STP8-'): os.remove(os.path.join(out, name))
+    for (crc, pal), data in sorted(PORTRAITS.items()):
+        path = os.path.join(folder, images, '%08x-%08x.png' % (crc ^ CUT, zlib.crc32(struct.pack('<256H', *pal))))
+        if not os.path.isfile(path): continue
+        W, H, channels, big = d.read_png(path); w, h, scale = W // 4, H // 4, 4; source = xxh3.xxh3_64(data)
+        for top in range(0, h, STRIP):
+            lines = min(STRIP, h - top); colours = pal[BLOCK * (top // STRIP):][:BLOCK]; key = xxh3.xxh3_64(struct.pack('<%dH' % BLOCK, *colours))
+            plain = bytearray(big[top * scale * W * 4:(top + lines) * scale * W * 4]); through = bytearray(plain)
+            for y in range(lines * scale):
+                for x in range(W):
+                    n = y * W + x; a = plain[4 * n + 3]
+                    if not a: continue
+                    stp = a < 192 or colours[data[(top + y // scale) * w + x // scale]] >> 15
+                    plain[4 * n + 3] = 255; through[4 * n + 3] = 143 if stp else 255
+            for kind, rgba in (('P8', plain), ('STP8', through)):
+                d.png(os.path.join(out, 'texupload-%s-%016X-%016X-%dx%d-0-%d-%dx%d-P0-%d.png'
+                                   % (kind, source, key, w // 2, h, top, w, lines, BLOCK - 1)), W, lines * scale, bytes(rgba))
+        os.remove(path)
+
+def install():
+    """dualpass writes Hashes.ini last, to say that a pack is whole: the strips are made just before"""
+    write = d.write_ini
+    def write_ini(tool, folder, *more):
+        strips(folder, tool.images); write(tool, folder, *more)
+    d.write_ini = write_ini
+
 if __name__ == '__main__':
+    install()
     d.run(d.Tool('Tekken 3', 'tekken3_hdpack.py', VERSION, 'tekken3-texture-replacements', read, __doc__, few=4000,
                  only=('--members', 'only these members of TEKKEN3.BNS, for a test: 0,47')))

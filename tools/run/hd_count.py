@@ -1,5 +1,7 @@
-"""hd_count.py: what the two HD counts share. The engine's own count of textured draws that got an HD picture (matched_draws of
-draw_queries), scene by scene, with the pack loaded (run.sh with GAME_HD=<pack folder>), and for each scene the live uploads that the pack
+"""hd_count.py: what the two HD counts share. The engine's own count of textured draws that were drawn with an HD picture (applied_draws of
+draw_queries), scene by scene. Not matched_draws: a draw can find its picture in the pack and still be drawn without it. An applied draw may
+show the pack's index picture (no smoothing) or be HD only in a part: run the count again on the pack without its *-index.png files to know
+what has colours of its own, with the pack loaded (run.sh with GAME_HD=<pack folder>), and for each scene the live uploads that the pack
 does not hold. <folder>/counts.json: {scene: [matched, queries]}, <folder>/missing.json, a picture of each scene. Port 4384.
   from hd_count import *; opened(folder)"""
 import json, os, random
@@ -17,7 +19,7 @@ def opened(folder, keep=False):
 def read():
     r = call('hd_textures')
     if not r.get('ok') or not r.get('replacements') or not r.get('replacement_count'): fail(f'no HD pack is loaded: {r}')
-    return [r['matched_draws'], r['draw_queries']]
+    return [r['applied_draws'], r['draw_queries']]
 
 def start():
     """the count of a scene begins here"""

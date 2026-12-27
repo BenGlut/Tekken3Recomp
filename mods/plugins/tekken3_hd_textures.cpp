@@ -27,7 +27,7 @@ using namespace PSXRecompV4;
 namespace {
 
 constexpr const char* kTool = "tekken3_hdpack.py";
-constexpr int kToolVersion = 1; /* VERSION in tekken3_hdpack.py */
+constexpr int kToolVersion = 2; /* VERSION in tekken3_hdpack.py */
 
 struct Pack {
     bool present = false, ours = false, ai_failed = false;

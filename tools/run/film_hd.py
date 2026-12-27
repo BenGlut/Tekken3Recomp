@@ -71,12 +71,12 @@ if MAKE:
     while u16(SCREEN) != 11:
         if frame() > end: fail('no versus screen')
         time.sleep(0.01)
-    frames(20); keep(2)
-    end = frame() + 3000
-    while u16(SCREEN) != 8:
+    frames(80); keep(2)                                       # the screen number changes before the picture: measured, the versus screen shows 30 to 60 frames later
+    versus = pixels(shot('versus')); end = frame() + 3000
+    while same(versus, pixels(shot('look')), 0.3):            # it stays up while the arena loads, past the change of the screen number
         if frame() > end: fail('no fight')
-        time.sleep(0.01)
-    frames(12); keep(3)
+        frames(20)
+    frames(30); keep(3)
     frames(360); keep(4)
     frames(200); keep(5)
 call('pause')
