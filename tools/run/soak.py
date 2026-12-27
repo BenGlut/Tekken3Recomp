@@ -2,7 +2,7 @@
 """soak.py <minutes>: a long run as a player goes, without a stop (port 4384). Arcade mode with random moves and attacks in the fights,
 CROSS and START on every other screen (continue, fighter choice, VS), back into the menu when the game returns to its film.
 Each minute goes to logs/soak.jsonl: the minute's speed, sound gaps, memory, fights started, unknown dispatches, CD command 0x11.
-Fails at the end on unknown code, on GetlocP, or when the game stopped answering. Speed counts only on a computer doing nothing else."""
+Fails at the end on unknown code, on GetlocP, or when the game stopped answering. GetlocP can only be counted on a development build (null on a player's). Speed counts only on a computer doing nothing else."""
 import collections, json, random, subprocess, sys, time
 from steps import *
 
@@ -13,8 +13,9 @@ rng = random.Random(1); seen, getloc, fights, last_screen, screens = -1, 0, 0, N
 def screen():
     global seen, getloc, fights, last_screen
     r = call('cdrom_command_history', count=8192)
+    if not r.get('ok'): getloc = None                                  # a player's build keeps no history: not known, not zero
     for e in r.get('entries', []):
-        if e['seq'] > seen and e['kind'] == 'exec' and int(str(e['cmd']), 0) == 0x11: getloc += 1
+        if getloc is not None and e['seq'] > seen and e['kind'] == 'exec' and int(str(e['cmd']), 0) == 0x11: getloc += 1
     seen = max([seen] + [e['seq'] for e in r.get('entries', [])])
     m = u16(SCREEN)
     if m != last_screen:
