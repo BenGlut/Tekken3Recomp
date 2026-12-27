@@ -4,8 +4,7 @@ from steps import *
 
 SCREEN = 0x800AE1CC
 reach('film', lambda: u16(SCREEN) == 3, keys='START', limit=200)
-press('START', after=150); shot('title')
-press('START', after=100); shot('menu')
+reach('menu', lambda: u16(SCREEN) == 4, keys='START', limit=60); frames(90); shot('menu-settled')
 press('UP', after=60); shot('menu-option')
 press('START', after=200); say('screen', u16(SCREEN)); shot('option')
 for k in range(1, 13):
