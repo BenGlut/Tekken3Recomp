@@ -1,5 +1,5 @@
 #!/bin/bash
-# shared from the notes folder (shared/heavy_lock.sh), v6: a priority is a head start, three hours for 1, every job is logged, a stuck job is stopped, a job that ends leaves no program open
+# shared from the notes folder (shared/heavy_lock.sh), v7: a queue inside the same queue does not block, a priority is a head start, three hours for 1, every job is logged, a stuck job is stopped, a job that ends leaves no program open
 # Every build AND every run of a game goes through it: one at a time for all projects.
 # HEAVY_PRIO: 1 = a release the owner asked for (head start of three hours: it passes everything that is not one), 5 = the rest (default).
 #   2 to 4: ten minutes a level. Nobody waits for ever.
@@ -11,7 +11,7 @@
 # exists, and the owner is known from the first instant. The lock of a dead owner is removed by one
 # waiter at a time (the .steal link). Exit codes: the job's own, 9 = still busy, 2 = usage, 124 = stopped at the time limit.
 LOCK="${HEAVY_LOCK:-$HOME/.cache/psx-heavy.lock}"; STEAL="$LOCK.steal"
-WAIT_S="${HEAVY_WAIT_S:-10800}"; POLL_S="${HEAVY_POLL_S:-4}"; MAXP="${HEAVY_MAX_PRESSURE:-1}"
+WAIT_S="${HEAVY_WAIT_S:-28800}"; POLL_S="${HEAVY_POLL_S:-4}"; MAXP="${HEAVY_MAX_PRESSURE:-1}"
 LOG="${HEAVY_LOG:-${LOCK%.lock}.log}"; NOTE="$LOCK.note"; MAX_S="${HEAVY_MAX_S:-2700}"; PRIO="${HEAVY_PRIO:-5}"; T0=$(date +%s)
 case "$PRIO" in [1-9]) ;; *) PRIO=5 ;; esac
 [ $# -ge 2 ] || { echo "usage: heavy_lock.sh <tag> <cmd...>" >&2; exit 2; }
@@ -23,6 +23,12 @@ alive() {                              # $1 = text of a lock: true while that pr
   local pid="${1%%|*}" rest="${1#*|}"; [ -n "$pid" ] || return 1
   kill -0 "$pid" 2>/dev/null && [ "$(started "$pid")" = "${rest%%|*}" ]
 }
+# A job that asks again for the queue it already holds would wait for itself until its time limit (45 minutes lost, 2026-12-27): it runs at once instead.
+up=$PPID; own="$(readlink "$LOCK" 2>/dev/null)"
+while [ -n "$own" ] && [ "${up:-0}" -gt 1 ]; do
+  if [ "$up" = "${own%%|*}" ] && alive "$own"; then echo "heavy_lock: $TAG runs inside ${own##*|}, which holds this queue: no second wait" >&2; exec "$@"; fi
+  up="$(/bin/ps -o ppid= -p "$up" 2>/dev/null | tr -d ' ')"
+done
 ME="$$|$(started $$)|$TAG"
 TICKET="$QUEUE/$(printf '5-%010d-%06d' $((T0 - $([ "$PRIO" = 1 ] && echo 10800 || echo $(((5 - PRIO) * 600))))) $$)"   # 5- keeps the order right beside jobs that still wait with v3
 my_turn() {                            # true when no living job waits before this one

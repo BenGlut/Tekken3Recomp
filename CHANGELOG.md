@@ -2,6 +2,11 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.2.0 - in preparation
+
+- HD textures made on your computer from your own disc: the switch "HD Textures (from your disc)" in the launcher's Mods page.
+- A new version unpacked over an older folder now asks to rebuild, instead of starting the old game.
+
 ## 0.1.0 - 2026-12-27
 
 First public version.

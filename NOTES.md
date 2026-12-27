@@ -17,7 +17,7 @@ the European ones, checked on our disc.
   With 64014b5e, without the interlaced rate, the fight ran at 49.75, 0.5 % slow.
 - Sound, dummy driver: 0 gaps in both windows; the device takes less than real time and drops the rest.
 - **The kit a player gets** is built without the engine's diagnostic recorders (CMakeLists.txt). The figures below are of the macOS zip
-  of the "Setup kit" run 52080986360 (commit ad162b2), set up from the disc as a player does: 117 s on the Mac mini, folder 1.4 GB,
+  of the "Setup kit" run 52079150970 (commit ad162b2; its Windows smoke test is run 52080986360), set up from the disc as a player does: 117 s on the Mac mini, folder 1.4 GB,
   `build-release` 282 MB. A new player gets internal resolution 4x (the framework's default; `PLAYER_VIDEO=1` in `run.sh`).
 - 30 minutes of arcade at 4x (that kit, Mac mini, `soak.py`, random moves): 17 fights, 49.98 to 50.00 pictures a second each minute,
   0 sound gaps, 0 unknown dispatches, 436,036 instructions interpreted, memory 231 to 242 MB. The same run with the recorders on
@@ -67,21 +67,20 @@ the European ones, checked on our disc.
 - Video region: the program never reads the BIOS region byte (0xBFC7FF52).
 - Two pads.
 
-## Pictures on the disc (first inventory, for HD)
+## Pictures on the disc (HD textures)
 
-1. TEKKEN3.BNS is where nearly all of them are: 8,660 raw TIM headers.
-2. Fighters (members 71 to 294, four per costume slot, 27 MB): 2,757 raw TIM, plus models.
-3. Arenas (members 34 to 55): 4,648 raw TIM.
-4. Portraits (members 12 to 33): 104 TIM packed with the game's own LZ code; none raw.
-5. Members 1 to 3 (2 MB, no code): 944 raw TIM, content not identified.
-6. Code members (menus, title, modes): 311 raw TIM; fonts and title art are probably there, not identified.
-7. The program itself: 1 TIM header.
-8. TEKKEN3.XAS: 22 MDEC films (21 at 256 wide, 1 at 320x240) and the streamed music.
-9. Not looked at yet: pictures without a TIM header, and packed streams inside other members.
-10. Only the engine's counter in the running game will say what is drawn without HD.
+Read by `tools/assets/tekken3_disc.py`; counted on the whole disc:
 
-HD textures are not part of 0.1.0. They are planned for 0.2.0, with the tool shared with the other ports; this game then needs
-only its own reader for this disc.
+- TEKKEN3.BNS (303 parts) and the program: 6,387 different pictures (5,941 of 16 colours, 446 of 256 colours) and 4,985
+  palettes, in 106 of the parts and in the program. 40 pictures come without a palette.
+- By place: arenas (parts 34 to 70) 4,226, menus and code parts 1,231, fighters (parts 71 to 294) 830, portraits 98.
+- Three ways they lie there: as they are (or as parts of a list), packed with the game's own LZ code, and packed streams
+  that start anywhere inside a part that holds code (title backgrounds, menus, the versus portraits).
+- Two portraits masks of the fighter choice state a wrong size in their header; the game never reads it.
+- TEKKEN3.XAS: 22 MDEC films and the streamed music. TEKKEN3.DA and .DMY lie outside the data track (audio).
+- Large pictures that the game cuts in pieces (title 3 x 2) are joined before they are made larger, so that no seam shows.
+
+What stays original: the films, and what the game draws without a texture.
 
 ## Commands
 
