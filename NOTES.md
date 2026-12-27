@@ -19,6 +19,13 @@ the European ones, checked on our disc.
 - Sound, real device (MacBook Pro, Apple M1; the kit's program, `tools/run/sound_job.sh`, volume 0, 5 minutes of arcade fights): the device took
   300 s of sound in the 300 s, 0 gaps, 0 samples dropped, 49.98 to 49.99 pictures a second, memory 669 MB at most.
 - Kit set up as a player on the Mac mini (generate, then rebuild): 2 min 14 s; the folder is 1.4 GB, `build-release` 286 MB.
+- 30 minutes from the kit (Mac mini, `soak.py`, random moves): 17 arcade fights, up to stage 4; 49.96 to 49.99 pictures a
+  second each minute, 0 sound gaps, 0 unknown dispatches, no GetlocP; 6,516 instructions interpreted of 44 billion. Memory went
+  from 650 to 766 MB, more slowly at the end (15 MB in the last five minutes).
+- Level of the music (`tools/run/music.py`, `music_check.py`, 6 s of an arcade fight): the music streamed from TEKKEN3.XAS,
+  decoded again by a second decoder, against what the game received: likeness 1.0000, gain 0.7422. The game sets the CD
+  drive's own volume to 95 of 128 in the fight, which is that gain exactly (read in a saved state). The chip's output is within
+  0.01 dB of voices + music at the game's volumes. Not compared with a recording of a console.
 - Memory card (f33b5dde): ROUND TIME moved to 50 s, MEMORY CARD SAVE answered "SAVE OK!", the card holds
   BESCES-01237TEKKEN-3; after a new start the value was still 50 s before any press (the game loads its file by itself), and
   MEMORY CARD LOAD answered "LOAD OK!".
