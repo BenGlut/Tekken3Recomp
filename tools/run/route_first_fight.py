@@ -45,8 +45,12 @@ def window(name, seconds):
         f'gaps {h1[2] - h0[2]}, dropped {h1[3] - h0[3]} samples')
 
 say('video', call('vblank_rate').get('video_standard'))
-# START leaves the film for the menu and chooses there; CROSS does nothing on the title
-reach('film', lambda: screen() == FILM, keys='START', limit=200); frames(100); window('film', 30)
+# START leaves the film for the menu and chooses there; CROSS does nothing on the title.
+end = time.time() + 90                                     # the film starts by itself; a START here could open the menu at once
+while screen() != FILM:
+    if time.time() > end: fail('the film never came')
+    frames(20)
+frames(100); window('film', 30)
 reach('menu', lambda: screen() == MENU, keys='START', limit=60); frames(90); mode_of('menu'); shot('menu-settled')
 reach('select', lambda: screen() == SELECT, keys='START', limit=60); frames(60); mode_of('select')
 reach('fight', lambda: screen() == FIGHT, keys='CROSS', limit=200); mode_of('fight')
