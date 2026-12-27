@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """stages.py make <folder>: a save state at the start of a practice fight against each of the ten fighters of a fresh card, one stage each
-(the stage is the opponent's). stages.py measure <folder> [n ...]: from each state, how fast the game can go (fast-forward, 5 s) and
-how it goes at the console's pace (15 s: pictures a second, sound gaps), with random moves. A line per stage in <folder>/stages.jsonl.
+(the stage is the opponent's). stages.py measure <folder> [n ...]: from each state, 15 s at the console's pace with random moves:
+pictures a second and sound gaps. A line per stage in <folder>/stages.jsonl.
 Start it through run.sh with PLAYER_VIDEO=1. Port 4384. Speed counts only on a computer doing nothing else."""
 import glob, json, os, random, shutil, sys, time
 from steps import *
@@ -55,9 +55,8 @@ else:
             f0, t0 = frame(), time.time()
             while time.time() - t0 < seconds: fight_on()
             return round((frame() - f0) / (time.time() - t0), 2)
-        start(); call('turbo', enabled=1); can = pace(5); call('turbo', enabled=0)
         start(); g0 = gaps(); speed = pace(15); g1 = gaps(); shot(f'measured-{i}')
-        row = dict(stage=i, fast_forward_per_s=can, vblanks_per_s=speed, gaps=g1[0] - g0[0], dropped=g1[1] - g0[1], screen=u16(SCREEN))
+        row = dict(stage=i, vblanks_per_s=speed, gaps=g1[0] - g0[0], dropped=g1[1] - g0[1], screen=u16(SCREEN))
         open(f'{FOLDER}/stages.jsonl', 'a').write(json.dumps(row) + '\n'); say('STAGE', row)
 report()
 say('STAGES OK')
