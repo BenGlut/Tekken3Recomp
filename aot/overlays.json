@@ -20,6 +20,7 @@
   }
  ],
  "cross_image_call_roots": true,
+ "strict_bounds": true,
  "images": [
   {
    "method": "fixed_address_extents",
@@ -68,7 +69,15 @@
      "address": "0x0",
      "size": "0x1C874",
      "sha256": "bfc635a8cfb8007e9a2963a5961a039b95241c4e7a38b08ac8482ae3553831a1",
-     "load_addr": "0x800B8E78"
+     "load_addr": "0x800B8E78",
+     "excluded_ranges": [
+      {
+       "start": "0x800B9578",
+       "end": "0x800D0A78",
+       "sha256": "aa539255edce2204a2db1835801f5f29be17b1b07b82ba4e43e202c61095d1fb",
+       "reason": "pictures and tables of the part, not code"
+      }
+     ]
     },
     {
      "file": "TEKKEN3/TEKKEN3.BNS",
@@ -77,7 +86,15 @@
      "address": "0x0",
      "size": "0x5758C",
      "sha256": "b635c114b62d56d109f855e9f9ac81ca74608816d3660f29e3e8f2327ea501f7",
-     "load_addr": "0x800B8E78"
+     "load_addr": "0x800B8E78",
+     "excluded_ranges": [
+      {
+       "start": "0x800B9278",
+       "end": "0x8010B478",
+       "sha256": "6dbc2f279069bf3f71d6dee6c4d70ea1d7c91732dfde9d0f67fcc78011af8973",
+       "reason": "pictures and tables of the part, not code"
+      }
+     ]
     },
     {
      "file": "TEKKEN3/TEKKEN3.BNS",
@@ -86,7 +103,15 @@
      "address": "0x0",
      "size": "0x29D20",
      "sha256": "1516eb445ea5a3934438f9d89307a466eb51406065b685ddffab7a5f9aa53a6b",
-     "load_addr": "0x800B8E78"
+     "load_addr": "0x800B8E78",
+     "excluded_ranges": [
+      {
+       "start": "0x800B9678",
+       "end": "0x800D8978",
+       "sha256": "401ed1bd86500589730fb34cb6b143311b34cf7d7fd69174c23e5742c72bdae4",
+       "reason": "pictures and tables of the part, not code"
+      }
+     ]
     },
     {
      "file": "TEKKEN3/TEKKEN3.BNS",
@@ -95,7 +120,15 @@
      "address": "0x0",
      "size": "0xA878",
      "sha256": "d1e62b1fa7169dfbae92d43fc349949502103bd32103dbf1a0524393de8a8388",
-     "load_addr": "0x800B8E78"
+     "load_addr": "0x800B8E78",
+     "excluded_ranges": [
+      {
+       "start": "0x800B9178",
+       "end": "0x800BED78",
+       "sha256": "c327f340ae5f60904c805a89ef796bea08d024fc6708a71db24758736b79fb96",
+       "reason": "pictures and tables of the part, not code"
+      }
+     ]
     },
     {
      "file": "TEKKEN3/TEKKEN3.BNS",
@@ -104,7 +137,15 @@
      "address": "0x0",
      "size": "0x4D2DC",
      "sha256": "71b9fd7c68e6c4ca61110333a98737adff10ecdd873739ec26f089f27726b2b8",
-     "load_addr": "0x800B8E78"
+     "load_addr": "0x800B8E78",
+     "excluded_ranges": [
+      {
+       "start": "0x800BCC78",
+       "end": "0x800FBD78",
+       "sha256": "d705a27abc24a8f8ca9748208040f7cf1aef5be3c7c7b4a375dd2c9c187a41b0",
+       "reason": "pictures and tables of the part, not code"
+      }
+     ]
     },
     {
      "file": "TEKKEN3/TEKKEN3.BNS",
@@ -113,7 +154,15 @@
      "address": "0x0",
      "size": "0x395E8",
      "sha256": "2afbc18fb9e1e5d733eac872edb03a86352ee3ab8ce2d9571f528706b5057a9a",
-     "load_addr": "0x800B8E78"
+     "load_addr": "0x800B8E78",
+     "excluded_ranges": [
+      {
+       "start": "0x800B9578",
+       "end": "0x800EBE78",
+       "sha256": "f80c9d00952d99586712bf7b6ac4a3c3f5d2000b4dac9c3e63399efa3859b916",
+       "reason": "pictures and tables of the part, not code"
+      }
+     ]
     }
    ]
   }
