@@ -11,7 +11,6 @@ New in 0.2.0:
 - With HD textures on, a very short gap in the sound can happen when many shapes are drawn at once: 5 in 25 minutes on a
   Mac mini M4. Without HD: none in 10 minutes.
 - Unpack it over your 0.1.0 folder: it asks to rebuild; saves, settings and mods stay.
-- A disc of another pressing with the same game program is accepted (new in the engine; not tried with such a disc).
 
 As before: you build it from your own disc image (.cue and 3 .bin files), no game data is included; no BIOS file to find
 (the free OpenBIOS is built in); the console's own speed, about 50 pictures a second, at internal resolution 4x by default.

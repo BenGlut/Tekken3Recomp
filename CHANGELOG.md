@@ -10,7 +10,6 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
   fight at 4x: 44.87 pictures a second with sound gaps before, 49.99 and none after).
 - With HD textures on, a very short gap in the sound can happen when many shapes are drawn at once (arcade fights at 4x on a
   Mac mini M4: 4 in 30 minutes, 5 in another 25 minutes; without HD textures, none in 10 minutes).
-- A disc of another pressing with the same game program is accepted (new in the engine; not tried with such a disc).
 - A new version unpacked over an older folder now asks to rebuild, instead of starting the old game, and compiles everything again; saves, settings and mods stay (tried from 0.1.0 on a Mac mini).
 - A game folder that was moved or copied sets itself up again, and keeps your saves (new in the engine; not tried with this game).
 - The setup can download its tools with a Python from python.org that has no certificates installed (new in the engine; not tried with this game).
