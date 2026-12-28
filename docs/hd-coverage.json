@@ -1,6 +1,6 @@
 {
- "version": "0.2.0",
- "where": "pack of commit 2b0920a on a source build, engine 54d44ba7, Mac mini M4, internal resolution 4x; the later engine heads change no drawing code. The macOS kit, HD switched on and Play pressed in the launcher, is the last scene",
+ "version": "0.2.1",
+ "where": "pack of commit 2b0920a on a source build, engine 54d44ba7, Mac mini M4, internal resolution 4x; the later engine heads change no drawing code. The macOS kit, HD switched on and Play pressed in the launcher, is the last scene. Counted with 0.2.0: the pack tool, the mod and the pictures are the same in 0.2.1, whose engine 042dc5e4 changes only how flat shapes without a picture are filled, with the same pixels",
  "counter": "applied_draws",
  "scenes": {
   "start and intro": [
