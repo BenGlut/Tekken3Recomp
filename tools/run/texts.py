@@ -22,7 +22,8 @@ for i, name in enumerate(('game-option', 'button-configuration', 'records', 'dis
     state('load'); frames(30)
     for _ in range(i): press('DOWN', after=20)
     press('START', after=150); look(name)
-    if name == 'memory-card': press('START', after=250); look('memory-card-message')
+    if name == 'memory-card':                                   # START asks, START again saves and answers in a box
+        press('START', after=250); look('memory-card-message'); press('START', after=400); look('memory-card-saved')
 state('load'); frames(30); press('UP', after=40); press('START', after=200)      # EXIT, the line above the first one
 reach('menu-again', lambda: u16(SCREEN) == 4, keys='CROSS', limit=30); frames(90); press('DOWN', after=60)   # from OPTION to ARCADE
 reach('select', lambda: u16(SCREEN) == 9, keys='CROSS START', limit=60); frames(100)
