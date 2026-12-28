@@ -104,7 +104,7 @@ The game is compiled on your computer, so it needs a C compiler and a few tools.
 |---|---|
 | **macOS** | Open **Terminal** and run the two lines below. The first one opens an Apple installer: click *Install*. The second needs [Homebrew](https://brew.sh). |
 | **Windows** | Nothing: the kit fetches its own tools. |
-| **Linux** | A compiler, CMake, Ninja, Python 3.11 or newer, and the development files of zlib, OpenGL, X11, Wayland and the sound system. The command for Ubuntu 24.04 is below. |
+| **Linux** | A compiler, CMake, Ninja, Python 3.11 or newer and some libraries: the Ubuntu 24.04 command below installs them. On another system, install the same packages under the names they have there. |
 
 ```bash
 xcode-select --install
@@ -114,7 +114,7 @@ xcode-select --install
 brew install cmake ninja python
 ```
 
-**Ubuntu 24.04** (the list was tried on a fresh one with another game's kit built on the same engine: the setup window opens and its first step passes; not tried with this game):
+**Ubuntu 24.04** (tried on a fresh one with the kit of Micro Machines V3: installed, built and started):
 
 ```bash
 sudo apt install build-essential cmake ninja-build pkg-config python3 zlib1g-dev \
