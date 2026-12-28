@@ -82,6 +82,25 @@ Read by `tools/assets/tekken3_disc.py`; counted on the whole disc:
 
 What stays original: the films, and what the game draws without a texture.
 
+Of the 6,387 pictures, 6,347 get both passes and 40, which come without a palette, the first only. A palette that the game
+computes (text, menus, fades) is served by the first-pass picture that follows every palette (`*-index.png`).
+
+A big portrait (8 bits, 126x252) is drawn in four strips of 64 lines, each with its own 64 of the 256 colours, strips 0 and 3
+see-through: the pack holds one file for each strip and each way (`replacements/texupload-...`), cut from the finished
+picture.
+
+## HD textures: run (2026-12-28)
+
+- Counted in the running game (`hd_coverage.py`, draws with an HD picture out of all textured draws; engine 54d44ba7, Mac
+  mini M4, 4x): 99.8 to 100 % in the intro, menus, versus screen, a fight, the options and each of the ten arenas. With the
+  palette-following pictures removed, the share with colours of its own: fights and arenas 88 to 94 %, fighter choice 85 %,
+  intro 39 %, title menu 32 %, options 1 %.
+- Menu texts (`texts.py`: option pages, records, memory card messages, pause menu) read the same with and without the pack.
+- macOS kit of commit 804b069: set up over a 0.1.0 folder (message, rebuild, save state of 0.1.0 loads, cards, settings and
+  pack unchanged); as a new player, the switch then PLAY in the launcher (Mac mini M6): the pack was made and the game
+  answered 174 s after PLAY, 12,849 pictures and the portrait strips.
+- Speed and memory with the pack on: not measured on an idle computer.
+
 ## Commands
 
 Heavy jobs go one at a time through `tools/heavy_lock.sh`. Debug port 4384. The disc is read from `ISO/`, which git ignores.

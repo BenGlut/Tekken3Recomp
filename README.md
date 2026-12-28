@@ -48,6 +48,7 @@
 - [What it looks like](#what-it-looks-like)
 - [What works](#what-works)
 - [Play in four steps](#play-in-four-steps)
+- [HD textures](#hd-textures)
 - [Controls](#controls)
 - [Troubleshooting](#troubleshooting)
 - For developers: [build from source](#build-from-source), [framework](#framework), [repository layout](#repository-layout)
@@ -66,13 +67,14 @@
 
 | | | |
 |---|---|---|
-| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Played** | The opening film, the title menu, and a first fight in arcade, VS, team battle, time attack, survival, Tekken Force and practice. 30 minutes of arcade fights without a stop at internal resolution 4x, up to arcade stage 4. The ten arenas of the starting fighters, each fought in practice. All driven by a script on the macOS kit. The later arcade stages, the endings and unlocked fighters are not played |
+| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Played** | The opening film, the title menu, and a first fight in arcade, VS, team battle, time attack, survival, Tekken Force and practice. 30 minutes of arcade fights without a stop at internal resolution 4x, up to arcade stage 4. The ten arenas of the starting fighters, each fought in practice. All driven by a script on the macOS kit. Arcade was also played to the ending by a script that wins by writing the health bars into the game's memory (a build from source, Mac mini M4): ten fights up to Ogre, the ending and the ranking, with four fighters, each ending opening a new one. That shows the game gets to its end, not that a person can win. Theatre and Tekken Ball did not open. The unlocked fighters are not played |
 | <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The speed of the European console: 49.99 pictures a second in the fights at internal resolution 4x, the default (Mac mini M4); 49.75 in the opening film |
 | <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Response** | In the option menu the picture answers a button 3 pictures later (60 ms). Not measured with a real pad and screen |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Memory card** | Options saved on the card are there again after a restart; the game loads them by itself |
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Language** | English only, like the European disc |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
-| <img src="docs/readme/i-systems.svg" width="24" height="24" alt=""> | **Not yet** | HD textures and widescreen are not in this version |
+| <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **HD textures** | Optional: made on your computer from your own disc, with a switch in the launcher ([below](#hd-textures)). The films stay as they are |
+| <img src="docs/readme/i-systems.svg" width="24" height="24" alt=""> | **Not yet** | Widescreen is not in this version |
 
 This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, and a real controller
 is not tested. Tell us how far you get: open an issue with your system and the place in the game.
@@ -141,6 +143,22 @@ launcher's **Mods** page.
 > ```bash
 > xattr -dr com.apple.quarantine "$HOME/Documents/Tekken 3"
 > ```
+
+## HD textures
+
+In the launcher, open the **Mods** page and switch on **HD Textures (from your disc)**. The pictures are then made on your
+computer, from your disc: the first time, the Real-ESRGAN program is downloaded, so you need the internet once and a graphics
+card with Metal or Vulkan. It takes about 3 minutes on a Mac mini M4 and 430 MB of disk. Then click **▶ PLAY**. Switch it
+off to get the game's own textures back.
+
+- All 6,387 pictures of the disc get a larger one: they are cleaned up, then enlarged by Real-ESRGAN (40 pictures that come
+  without colours get the clean-up only).
+- In the menus, the fights and the ten arenas, nearly every textured thing drawn uses them. In the fights about 9 in 10 use a
+  picture the AI made; where the game changes a picture's colours as it goes (much of the title menu, nearly all of the
+  options page), the cleaned-up picture is used. The counts are in [`docs/hd-coverage.json`](docs/hd-coverage.json).
+- The films are video, not textures: they stay as they are.
+- **Speed with HD textures on has not been measured on a computer that was doing nothing else.** If the game slows down or
+  the sound breaks up, switch them off.
 
 ## Controls
 

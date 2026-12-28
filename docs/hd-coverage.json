@@ -218,5 +218,11 @@
  "left_out": [
   "TEKKEN3.XAS: the films are video, not textures; they stay original",
   "what the opening writes straight to the screen (24 bit pictures and film frames) is not a texture"
- ]
+ ],
+ "passes": {
+  "both": 6347,
+  "first_only": 40,
+  "original": 0,
+  "why": "pictures of the disc, of 6387 different ones. The 40 with the first pass alone come without a palette on the disc: there are no colours to give the AI; they keep the picture that follows every palette. A picture with both passes still shows its first-pass picture when the game draws it with a palette that is not on the disc (see colour_only: nearly all of the options page). Films, and the 24 bit frames they write straight to the screen, are apart"
+ }
 }

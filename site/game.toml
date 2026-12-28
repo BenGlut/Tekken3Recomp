@@ -38,13 +38,13 @@ windows = "built"
 linux = "built"
 
 [hd]
-method = "none"
-switch = ""
+method = "switch"
+switch = "HD Textures (from your disc)"
 command = ""
-ai_pass = false
-time = ""
-size = ""
-needs = []
+ai_pass = true
+time = "about 3 minutes on a Mac mini M4"
+size = "430 MB"
+needs = ["an internet connection the first time (Real-ESRGAN is downloaded)", "a graphics card with Metal or Vulkan"]
 
 [[adds]]
 id = "computer"
@@ -91,8 +91,16 @@ area = "The ten arenas of the starting fighters, each fought in practice"
 state = "Works, played by a script on macOS (MacBook Pro M1, internal resolution 4x): about 50 pictures a second, no sound gap"
 
 [[status]]
-area = "Arcade stage 5 onwards, the endings, Theatre, Tekken Ball, unlocked fighters"
-state = "Not tested yet"
+area = "Arcade to the ending and the ranking, with four fighters; each ending opens a new one"
+state = "Reached by a script that wins by writing the health bars (a build from source, Mac mini M4): not proof that a person can win"
+
+[[status]]
+area = "Theatre, Tekken Ball, playing the unlocked fighters"
+state = "Not tested: Theatre and Tekken Ball did not open in those runs"
+
+[[status]]
+area = "HD textures made from your disc (optional)"
+state = "Works on macOS, switched on in the launcher and played by a script; films stay original; speed with them on not measured on an idle computer"
 
 [[status]]
 area = "Memory card: options saved, found again after a restart"
