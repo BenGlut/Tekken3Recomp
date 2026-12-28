@@ -99,7 +99,10 @@ picture.
 - macOS kit of commit 804b069: set up over a 0.1.0 folder (message, rebuild, save state of 0.1.0 loads, cards, settings and
   pack unchanged); as a new player, the switch then PLAY in the launcher (Mac mini M6): the pack was made and the game
   answered 174 s after PLAY, 12,849 pictures and the portrait strips.
-- Speed and memory with the pack on: not measured on an idle computer.
+- Cost on a MacBook Pro M1 (`fight_speed.py 60`, a practice fight, 4x, real sound device, 2026-12-28, other programs
+  running). Engine a10dd7b4: 44.87 pictures a second, 29 gaps, main thread 93 % (without HD 49.99, 0, 37 %). A `sample`
+  showed `hashed_texture_pack_invalidate` looking through every tracked texture at each drawing. Engine 4b01f6d9 (a bitmap
+  of the VRAM cells that hold something tracked): 49.56, 3, 77 %.
 
 ## Commands
 

@@ -2,10 +2,13 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
-## 0.2.0 - in preparation
+## 0.2.0 - 2026-12-28
 
 - HD textures made on your computer from your own disc: the switch "HD Textures (from your disc)" in the launcher's Mods page.
-  Films stay original. Speed with them on is not measured on an idle computer.
+  Films stay original.
+- With HD textures on, the engine no longer looks through every texture it follows at each drawing (MacBook Pro M1, a practice
+  fight at 4x: 44.87 pictures a second with sound gaps before, 49.56 after, with other programs running).
+- A disc of another pressing with the same game program is accepted (new in the engine; not tried with such a disc).
 - A new version unpacked over an older folder now asks to rebuild, instead of starting the old game, and compiles everything again; saves, settings and mods stay (tried from 0.1.0 on a Mac mini).
 - A game folder that was moved or copied sets itself up again, and keeps your saves (new in the engine; not tried with this game).
 - The setup can download its tools with a Python from python.org that has no certificates installed (new in the engine; not tried with this game).
