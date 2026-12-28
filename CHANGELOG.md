@@ -2,11 +2,11 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
-## 0.2.1
+## 0.2.1 - 2026-12-28
 
 - With HD textures on, the short sound gaps of 0.2.0 are corrected: the engine fills flat shapes a row at a time on the
-  processor and no longer reserves memory at each one (Mac mini M4, the change applied to 0.2.0, arcade fights at 4x: 25
-  minutes without a gap, where 0.2.0 had 5).
+  processor and no longer reserves memory at each one (Mac mini M4, arcade fights at 4x: 30 minutes without a gap, where
+  0.2.0 had 4).
 - A disc of another pressing with the same game program is accepted and built ahead of time (new in the engine; not tried
   with such a disc).
 

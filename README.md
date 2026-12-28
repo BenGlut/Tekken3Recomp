@@ -159,7 +159,7 @@ off to get the game's own textures back.
 - The films are video, not textures: they stay as they are.
 - They cost more work. On a MacBook Pro M1, in a practice fight at internal resolution 4x, the game held 49.99 of 50
   pictures a second with them on, without a sound gap in 60 seconds; its main thread used 75 % of a processor core,
-  against 36 % with them off. On a Mac mini M4, 25 minutes of arcade fights at 4x with them on went by without a sound
+  against 36 % with them off. On a Mac mini M4, 30 minutes of arcade fights at 4x with them on went by without a sound
   gap, with up to 1.3 GB of memory (262 MB without them). If the sound breaks up on a slower computer, switch them off.
 
 ## Controls

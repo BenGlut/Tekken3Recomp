@@ -2,8 +2,8 @@ Tekken 3 for the PlayStation (Europe (PAL), SCES-01237), running as a native pro
 
 New in 0.2.1:
 
-- With HD textures on, the short gaps in the sound of 0.2.0 are corrected: 25 minutes of arcade fights without one on a
-  Mac mini M4, where 0.2.0 had 5.
+- With HD textures on, the short gaps in the sound of 0.2.0 are corrected: 30 minutes of arcade fights without one on a
+  Mac mini M4, where 0.2.0 had 4.
 - A disc of another pressing with the same game program is accepted (new in the engine; not tried with such a disc).
 - Unpack it over your older folder: it asks to rebuild; saves, settings and mods stay.
 

@@ -123,7 +123,13 @@ picture.
   row dirty once instead of once per pixel (same pixels, `tests/test_sw_flat_fill.c`), and `hd_texture_pack_invalidate`
   uses fixed lists instead of two vectors. Same folder, watchdog and 25-minute run with the two files replaced (BB8, HD on):
   49.98 to 49.99 each minute, 0 sound gaps, 29 late moments over 45 ms, the longest 83 ms (before: 31, 6 over 100 ms, 5 gaps).
-  Flat triangles are still where most late stacks are. Not yet measured on a 0.2.1 kit (engine `cd28d4b4` under it).
+  Flat triangles are still where most late stacks are.
+- **0.2.1 kit, by the player's path** (BB8, 2026-12-28; macOS kit of `a4090de5` made with `mac_kit.sh`, GitHub being out of
+  Mac runners): public 0.2.0 set up, HD switched on and PLAY in the launcher, the 0.2.1 kit unzipped over it, the program asks
+  to rebuild, 1 of 831 objects older than the rebuild (the toolchain's Python), old save state loads, cards, settings and the
+  player's pack unchanged, HD still on, PLAY with the pack. Then 30 minutes (`sound_job.sh`, 4x, real device, volume 0, HD
+  on): 17 arcade fights, 49.98 to 49.99 each minute, 0 sound gaps, memory 938 to 1,251 MB. The disc of the other pressing
+  was not tried (none here).
 
 ## Commands
 
