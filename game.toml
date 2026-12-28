@@ -17,6 +17,8 @@ out_dir = "disc"
 bin_name = "Tekken 3 (Europe, Australia) (Track 1).bin"
 cue_name = "Tekken 3 (Europe, Australia).cue"
 boot_exe = "TEKKEN3/SCES_012.37"
+# another pressing of the disc with the same game program is accepted
+known_boot_sha256 = ["d9a692151184f8375a4bf99ef76f39083c80c32a11ac23952983047df4bb4cd8"]
 known_sizes = [632530416]
 known_md5 = [
   "f50622c42b3a579a16d140e587456c1c",

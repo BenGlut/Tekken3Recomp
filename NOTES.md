@@ -119,6 +119,11 @@ picture.
   never read back as video memory) and clears the HD tracker (`hd_invalidate_draw`). Which moment of the game draws so many
   is not identified. Without HD (same folder, switch off, program built again without the watchdog): 10 minutes, 6 fights,
   49.98 to 49.99 each minute, 0 sound gaps, memory 252 to 262 MB.
+- **The correction (0.2.1)**, engine branch `hd-native-burst`: `raster_flat_triangle` and `raster_flat_rect` clip and mark a
+  row dirty once instead of once per pixel (same pixels, `tests/test_sw_flat_fill.c`), and `hd_texture_pack_invalidate`
+  uses fixed lists instead of two vectors. Same folder, watchdog and 25-minute run with the two files replaced (BB8, HD on):
+  49.98 to 49.99 each minute, 0 sound gaps, 29 late moments over 45 ms, the longest 83 ms (before: 31, 6 over 100 ms, 5 gaps).
+  Flat triangles are still where most late stacks are. Not yet measured on a 0.2.1 kit (engine `cd28d4b4` under it).
 
 ## Commands
 
