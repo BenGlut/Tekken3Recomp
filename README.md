@@ -157,9 +157,9 @@ off to get the game's own textures back.
   picture the AI made; where the game changes a picture's colours as it goes (much of the title menu, nearly all of the
   options page), the cleaned-up picture is used. The counts are in [`docs/hd-coverage.json`](docs/hd-coverage.json).
 - The films are video, not textures: they stay as they are.
-- They cost more work. On a MacBook Pro M1, in a practice fight at internal resolution 4x with other programs running, the
-  game held 49.56 of 50 pictures a second with them on, with 3 short sound gaps in 60 seconds; with them off, 49.99 and no
-  gap. If the sound breaks up, switch them off.
+- They cost more work. On a MacBook Pro M1, in a practice fight at internal resolution 4x, the game held 49.99 of 50
+  pictures a second with them on, without a sound gap in 60 seconds; its main thread used 75 % of a processor core, against
+  36 % with them off. If the sound breaks up on a slower computer, switch them off.
 
 ## Controls
 

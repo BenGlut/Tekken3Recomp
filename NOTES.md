@@ -102,7 +102,9 @@ picture.
 - Cost on a MacBook Pro M1 (`fight_speed.py 60`, a practice fight, 4x, real sound device, 2026-12-28, other programs
   running). Engine a10dd7b4: 44.87 pictures a second, 29 gaps, main thread 93 % (without HD 49.99, 0, 37 %). A `sample`
   showed `hashed_texture_pack_invalidate` looking through every tracked texture at each drawing. Engine 4b01f6d9 (a bitmap
-  of the VRAM cells that hold something tracked): 49.56, 3, 77 %.
+  of the VRAM cells that hold something tracked): 49.56, 3, 77 %; measured again with nothing else in the job queue
+  (`alone.sh`): 49.99, 0 gaps, 75 % (without HD 49.98, 0, 36 %). Six pictures at fixed frames from power-on, HD on, 4x, are
+  the same byte for byte with the old and the new `hashed_texture_pack.cpp` (Mac mini M4).
 
 ## Commands
 

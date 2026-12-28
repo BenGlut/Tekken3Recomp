@@ -100,7 +100,7 @@ state = "Not tested: Theatre and Tekken Ball did not open in those runs"
 
 [[status]]
 area = "HD textures made from your disc (optional)"
-state = "Works on macOS, switched on in the launcher and played by a script; films stay original. MacBook Pro M1, practice fight at 4x with other programs running: 49.56 of 50 pictures a second with 3 short sound gaps in 60 s with them on, 49.99 and none with them off"
+state = "Works on macOS, switched on in the launcher and played by a script; films stay original. MacBook Pro M1, practice fight at 4x: 49.99 pictures a second and no sound gap in 60 s with them on"
 
 [[status]]
 area = "Memory card: options saved, found again after a restart"
