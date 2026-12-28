@@ -1,0 +1,222 @@
+{
+ "version": "0.2.0",
+ "where": "pack of commit 2b0920a on a source build, engine 54d44ba7, Mac mini M4, internal resolution 4x; the later engine heads change no drawing code. The macOS kit, HD switched on and Play pressed in the launcher, is the last scene",
+ "counter": "applied_draws",
+ "scenes": {
+  "start and intro": [
+   6112,
+   6124
+  ],
+  "title menu": [
+   19912,
+   19912
+  ],
+  "fighter choice": [
+   31680,
+   31738
+  ],
+  "versus screen": [
+   93868,
+   93916
+  ],
+  "arcade fight, 30 s": [
+   2053884,
+   2054087
+  ],
+  "options": [
+   39182,
+   39182
+  ],
+  "arena 1 of 10, 12 s": [
+   856346,
+   856367
+  ],
+  "arena 2 of 10, 12 s": [
+   912593,
+   912657
+  ],
+  "arena 3 of 10, 12 s": [
+   860326,
+   860358
+  ],
+  "arena 4 of 10, 12 s": [
+   881277,
+   881311
+  ],
+  "arena 5 of 10, 12 s": [
+   843059,
+   843109
+  ],
+  "arena 6 of 10, 12 s": [
+   871472,
+   871488
+  ],
+  "arena 7 of 10, 12 s": [
+   807389,
+   807454
+  ],
+  "arena 8 of 10, 12 s": [
+   776386,
+   776386
+  ],
+  "arena 9 of 10, 12 s": [
+   853673,
+   853737
+  ],
+  "arena 10 of 10, 12 s": [
+   855810,
+   855840
+  ],
+  "kit, fighter choice after Play in the launcher": [
+   53396,
+   53458
+  ]
+ },
+ "compared": {
+  "start and intro": [
+   6112,
+   6124
+  ],
+  "title menu": [
+   19912,
+   19912
+  ],
+  "fighter choice": [
+   31680,
+   31738
+  ],
+  "versus screen": [
+   93868,
+   93888
+  ],
+  "arcade fight, 30 s": [
+   2053884,
+   2054087
+  ],
+  "options": [
+   39182,
+   39182
+  ],
+  "arena 1 of 10, 12 s": [
+   856346,
+   856367
+  ],
+  "arena 2 of 10, 12 s": [
+   912593,
+   912657
+  ],
+  "arena 3 of 10, 12 s": [
+   860326,
+   860358
+  ],
+  "arena 4 of 10, 12 s": [
+   881277,
+   881311
+  ],
+  "arena 5 of 10, 12 s": [
+   843059,
+   843109
+  ],
+  "arena 6 of 10, 12 s": [
+   871472,
+   871488
+  ],
+  "arena 7 of 10, 12 s": [
+   807389,
+   807454
+  ],
+  "arena 8 of 10, 12 s": [
+   776386,
+   776386
+  ],
+  "arena 9 of 10, 12 s": [
+   853673,
+   853737
+  ],
+  "arena 10 of 10, 12 s": [
+   855810,
+   855840
+  ]
+ },
+ "colour_only": {
+  "start and intro": [
+   2400,
+   6124
+  ],
+  "title menu": [
+   6328,
+   20064
+  ],
+  "fighter choice": [
+   26566,
+   31322
+  ],
+  "versus screen": [
+   79632,
+   93440
+  ],
+  "arcade fight, 30 s": [
+   1978359,
+   2095711
+  ],
+  "options": [
+   240,
+   39182
+  ],
+  "arena 1 of 10, 12 s": [
+   828211,
+   888809
+  ],
+  "arena 2 of 10, 12 s": [
+   817866,
+   926648
+  ],
+  "arena 3 of 10, 12 s": [
+   826324,
+   887102
+  ],
+  "arena 4 of 10, 12 s": [
+   792641,
+   866925
+  ],
+  "arena 5 of 10, 12 s": [
+   766141,
+   828927
+  ],
+  "arena 6 of 10, 12 s": [
+   803302,
+   865844
+  ],
+  "arena 7 of 10, 12 s": [
+   796463,
+   864097
+  ],
+  "arena 8 of 10, 12 s": [
+   715718,
+   779720
+  ],
+  "arena 9 of 10, 12 s": [
+   775904,
+   849240
+  ],
+  "arena 10 of 10, 12 s": [
+   796045,
+   872021
+  ]
+ },
+ "colour_only_means": "the same count with the pack's *-index.png files removed: the draws that have colours of their own made for them. The others use the pictures that follow every palette (cleaned up, without the AI pass): most of the title menu, the options page and the intro",
+ "files": {
+  "looked_at": 6,
+  "with_pictures": 3,
+  "read_by_the_tool": 2
+ },
+ "pictures": {
+  "different": 6387,
+  "archive_parts_with_pictures": 106,
+  "archive_parts": 303
+ },
+ "left_out": [
+  "TEKKEN3.XAS: the films are video, not textures; they stay original",
+  "what the opening writes straight to the screen (24 bit pictures and film frames) is not a texture"
+ ]
+}

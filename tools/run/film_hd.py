@@ -28,8 +28,8 @@ def write_one():                                              # the opponent fal
 
 # (keys, pictures) of each shot, and what is done once its state is loaded
 SHOTS = {
-    1: ('choice', [('', 50), ('RIGHT', 4), ('', 40), ('RIGHT', 4), ('', 40), ('RIGHT', 4), ('', 58)], None),
-    2: ('versus', [('', 90)], None),
+    1: ('choice', [('', 150), ('RIGHT', 4), ('', 46)], None),       # a big portrait held still for 3 seconds, then the next one
+    2: ('versus', [('', 75)], None),
     3: ('presentation', [('', 220)], None),
     4: ('floor', [('RIGHT', 30), ('CROSS', 6), ('', 24), ('SQUARE', 5), ('', 8), ('TRIANGLE', 5), ('', 26), ('DOWN', 6), ('DOWN+CIRCLE', 6), ('', 30),
                   ('LEFT', 24), ('', 10), ('RIGHT', 16), ('CIRCLE', 6), ('', 40)], None),
