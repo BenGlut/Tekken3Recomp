@@ -158,8 +158,10 @@ off to get the game's own textures back.
   options page), the cleaned-up picture is used. The counts are in [`docs/hd-coverage.json`](docs/hd-coverage.json).
 - The films are video, not textures: they stay as they are.
 - They cost more work. On a MacBook Pro M1, in a practice fight at internal resolution 4x, the game held 49.99 of 50
-  pictures a second with them on, without a sound gap in 60 seconds; its main thread used 75 % of a processor core, against
-  36 % with them off. If the sound breaks up on a slower computer, switch them off.
+  pictures a second with them on, without a sound gap in 60 seconds; its main thread used 75 % of a processor core,
+  against 36 % with them off. With them on, a very short gap in the sound can happen when many shapes are drawn at once:
+  on a Mac mini M4, 5 in 25 minutes of arcade fights at 4x, with up to 1.3 GB of memory (without them: none in 10
+  minutes, 262 MB). If the sound breaks up, switch them off.
 
 ## Controls
 

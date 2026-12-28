@@ -105,6 +105,20 @@ picture.
   of the VRAM cells that hold something tracked): 49.56, 3, 77 %; measured again with nothing else in the job queue
   (`alone.sh`): 49.99, 0 gaps, 75 % (without HD 49.98, 0, 36 %). Six pictures at fixed frames from power-on, HD on, 4x, are
   the same byte for byte with the old and the new `hashed_texture_pack.cpp` (Mac mini M4).
+- 0.2.0 by the player's path (BB8, Mac mini M4, 2026-12-28): public 0.1.0 set up, the 0.2.0 kit unzipped over it, the root
+  program asks to rebuild, everything compiled again (only the bundled toolchain's Python object is older than the rebuild),
+  old save state, memory cards and settings kept, HD switched on in the launcher, PLAY. Then `sound_job.sh` with
+  `PLAYER_VIDEO=1` (4x, real device, volume 0, compile cache emptied), 30 minutes: 16 arcade fights, 49.78 to 50.06 pictures
+  a second each minute, 4 sound gaps (a 5-minute run before had 2), memory 983 to 1,272 MB. An earlier run with 37 gaps at
+  19 to 28 pictures a second came from a test that updated the folder without the root program, which left a mix of 0.1.0 and
+  0.2.0 objects: not what a player gets.
+- **Known limit, the gaps with HD** (same folder): at each gap the game shows two pictures 100 to 150 ms late, and macOS's log
+  shows nothing from the machine (`stalls.py`). A 25-minute run with a temporary watchdog that wrote the main thread's stack
+  when no picture had come for 45 ms: 31 such moments, 6 over 100 ms, 5 gaps; 97 of the 120 stacks are in flat triangles.
+  With HD on every shape is also drawn on the CPU at native size (`s_hd_native_authority`, so that the replacement picture is
+  never read back as video memory) and clears the HD tracker (`hd_invalidate_draw`). Which moment of the game draws so many
+  is not identified. Without HD (same folder, switch off, program built again without the watchdog): 10 minutes, 6 fights,
+  49.98 to 49.99 each minute, 0 sound gaps, memory 252 to 262 MB.
 
 ## Commands
 
