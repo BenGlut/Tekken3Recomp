@@ -50,6 +50,8 @@ find_package(Python3 COMPONENTS Interpreter)
 target_sources(psx-runtime PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/tekken3_hd_textures.cpp")
 set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/tekken3_hd_textures.cpp" PROPERTIES
     COMPILE_DEFINITIONS "T3_PYTHON=\"${Python3_EXECUTABLE}\";T3_SOURCE_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}\"")
+# 16:9 (tekken-3.widescreen): activation only; the arenas' own tests are widened in game.toml.
+target_sources(psx-runtime PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/tekken3_widescreen.c")
 
 foreach(_cfg game.toml game_options.toml)
     add_custom_command(TARGET psx-runtime POST_BUILD

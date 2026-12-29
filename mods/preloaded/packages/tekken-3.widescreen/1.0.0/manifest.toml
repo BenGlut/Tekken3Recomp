@@ -1,0 +1,23 @@
+format_version = 14
+id = "tekken-3.widescreen"
+version = "1.0.0"
+name = "Widescreen 16:9"
+author = "Tekken3Recomp"
+description = "Fights fill a 16:9 screen: more of the arena shows at both sides, and nothing is stretched. Menus, the fighter choice, the versus screen and the films keep their 4:3 picture, and so does Tekken Force. The bars at the top of a fight stay where they were."
+license = "PolyForm-Noncommercial-1.0.0"
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SCES-01237"
+
+[[feature]]
+id = "widescreen"
+name = "Widescreen 16:9"
+description = "Fights fill a 16:9 screen. OpenGL."
+group = "Visual"
+default_enabled = false
+
+[[plugin]]
+feature = "widescreen"
+id = "tekken-3.widescreen"

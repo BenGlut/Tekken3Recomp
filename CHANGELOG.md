@@ -2,6 +2,15 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.3.0 - 2026-12-29
+
+- Widescreen 16:9, a switch in the launcher's Mods page: fights fill the whole screen, with more of the arena at both sides
+  and nothing stretched. Menus, the fighter choice, the versus screen and the films keep their 4:3 picture, and the bars at
+  the top of a fight stay where they were.
+- Tekken Force keeps its 4:3 picture: wider, its street showed wrong pieces at the sides.
+- The game is built a little differently for this (the arenas' left and right tests are widened by the engine): unpack it
+  over your older folder and let it rebuild.
+
 ## 0.2.1 - 2026-12-28
 
 - With HD textures on, the short sound gaps of 0.2.0 are corrected: the engine fills flat shapes a row at a time on the

@@ -54,6 +54,10 @@ text = "Tekken 3 as native code: a program of its own, not an emulator"
 id = "disc"
 text = "A free BIOS comes with the kit: no PlayStation BIOS is needed"
 
+[[adds]]
+id = "widescreen"
+text = "Optional 16:9: fights fill a wide screen, nothing stretched (Tekken Force stays 4:3)"
+
 [[controls]]
 pad = "D-pad"
 action = "Move, jump, crouch"

@@ -131,6 +131,21 @@ picture.
   on): 17 arcade fights, 49.98 to 49.99 each minute, 0 sound gaps, memory 938 to 1,251 MB. The disc of the other pressing
   was not tried (none here).
 
+## Widescreen 16:9 (2026-12-29)
+
+- The mod `tekken-3.widescreen` only asks the engine for 16:9 (`mods/plugins/tekken3_widescreen.c`). What it needs sits in
+  `game.toml`: `[widescreen] gte_game_mode` (without it nothing widens) and the lists of `[widescreen.cull]`. All of it is
+  the identity at 4:3 (margin 0). OpenGL only. The fight's frame is 368x480, so the margin is about 61 pixels a side.
+- The game leaves out whatever is off its own 368 pixels. Found from who writes the pieces of a fight's picture (a build with
+  the debug rings, `wtrace` over the packets): the floors (`0x80049280`, `0x80049D00`: `sltiu SX,368`, unsigned, any corner),
+  and the walls and far pictures (`0x8006CC80`, `0x8006CDD4`, `0x8006CF00`: a `bgez` chain on the left, `addi -368` then
+  `bltz` on the right), with a box test at `0x8006E460`/`0x8006E464`. `auto_screen_x` finds none of them: it looks for a
+  width of 320 paired with a height, so every address is listed.
+- Tekken Force stays 4:3: its street is a 2D picture streamed into video memory only as wide as the game's screen, and the
+  side margins showed other textures there. The mod closes the engine's side shutters while the mode word `0x80097F08` is 5
+  (0 arcade, 3 time attack, 4 survival, 6 practice), found by comparing the RAM of a fight in each mode.
+- To see a wide picture from a script: `screenshot_wide_hires` (`screenshot_hires` gives the 4:3 part only).
+
 ## Commands
 
 Heavy jobs go one at a time through `tools/heavy_lock.sh`. Debug port 4384. The disc is read from `ISO/`, which git ignores.

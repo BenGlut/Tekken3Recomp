@@ -49,6 +49,7 @@
 - [What works](#what-works)
 - [Play in four steps](#play-in-four-steps)
 - [HD textures](#hd-textures)
+- [Widescreen](#widescreen)
 - [Controls](#controls)
 - [Troubleshooting](#troubleshooting)
 - For developers: [build from source](#build-from-source), [framework](#framework), [repository layout](#repository-layout)
@@ -74,7 +75,7 @@
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Language** | English only, like the European disc |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **HD textures** | Optional: made on your computer from your own disc, with a switch in the launcher ([below](#hd-textures)). The films stay as they are |
-| <img src="docs/readme/i-systems.svg" width="24" height="24" alt=""> | **Not yet** | Widescreen is not in this version |
+| <img src="docs/readme/i-systems.svg" width="24" height="24" alt=""> | **Widescreen** | Optional: fights fill a 16:9 screen, with a switch in the launcher ([below](#widescreen)). Nothing is stretched |
 
 This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, and a real controller
 is not tested. Tell us how far you get: open an issue with your system and the place in the game.
@@ -161,6 +162,16 @@ off to get the game's own textures back.
   pictures a second with them on, without a sound gap in 60 seconds; its main thread used 75 % of a processor core,
   against 36 % with them off. On a Mac mini M4, 30 minutes of arcade fights at 4x with them on went by without a sound
   gap, with up to 1.3 GB of memory (262 MB without them). If the sound breaks up on a slower computer, switch them off.
+
+## Widescreen
+
+In the launcher, open the **Mods** page and switch on **Widescreen 16:9**, then click **▶ PLAY**.
+
+- Fights fill the screen: the engine draws more of the arena at both sides. Nothing is stretched.
+- Menus, the fighter choice, the versus screen and the films keep their 4:3 picture, with black sides.
+- The health bars, names and timer of a fight stay where they were on the 4:3 picture.
+- **Tekken Force stays 4:3**, with black sides: the game only loads its street as wide as its own screen, and wider showed
+  wrong pieces at the sides.
 
 ## Controls
 

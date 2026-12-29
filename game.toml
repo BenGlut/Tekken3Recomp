@@ -47,6 +47,31 @@ overlay_region_floor = "0x000B0510"
 renderer = "opengl"
 aspect_ratio = "4:3"
 
+# Only read while the tekken-3.widescreen mod asks for a wider picture; at 4:3 the margin is 0 and the game computes the same.
+[widescreen]
+gte_game_mode = true
+
+# The arenas are drawn by two families of routines. The floors, at 0x80049280 and 0x80049D00, keep a tile only when one of its
+# corners has a screen X under 368, read as unsigned ("sltiu X,368"). Those at 0x8006CC80, 0x8006CDD4 and 0x8006CF00 (walls, far
+# pictures) leave out a piece whose corners are all left of the screen (a chain of bgez on the screen X) or all right of it ("addi X,-368"
+# then bltz). 0x8006E460 and 0x8006E464 test a box the same way. Found from what writes the pieces of a fight's picture.
+[widescreen.cull]
+screen_x_sites = [
+    "0x80049420", "0x8004943C", "0x80049458", "0x80049474",
+    "0x80049D6C", "0x80049D88", "0x80049DA4", "0x80049DBC",
+]
+bgez_sites = [
+    "0x8006CD00", "0x8006CD08", "0x8006CD10", "0x8006CD18",
+    "0x8006CE08", "0x8006CE10", "0x8006CE18", "0x8006CF40",
+    "0x8006CF48", "0x8006CF50", "0x8006CF58",
+]
+bias_lower_sites = [
+    "0x8006CD28", "0x8006CD30", "0x8006CD38", "0x8006CD40",
+    "0x8006CE28", "0x8006CE30", "0x8006CE38", "0x8006CF68",
+    "0x8006CF70", "0x8006CF78", "0x8006CF80", "0x8006E460",
+]
+bias_sites = ["0x8006E464"]
+
 [controller]
 default_mode = "digital"
 

@@ -1,10 +1,10 @@
 Tekken 3 for the PlayStation (Europe (PAL), SCES-01237), running as a native program.
 
-New in 0.2.1:
+New in 0.3.0:
 
-- With HD textures on, the short gaps in the sound of 0.2.0 are corrected: 30 minutes of arcade fights without one on a
-  Mac mini M4, where 0.2.0 had 4.
-- A disc of another pressing with the same game program is accepted (new in the engine; not tried with such a disc).
+- Optional 16:9: in the launcher, open the Mods page, switch on "Widescreen 16:9", then press PLAY. Fights show more of the
+  arena on each side, nothing is stretched. Menus, the fighter choice, the versus screen and the films stay 4:3, and the bars
+  at the top of a fight stay where they were. Tekken Force stays 4:3. OpenGL (the default).
 - Unpack it over your older folder: it asks to rebuild; saves, settings and mods stay.
 
 HD textures (since 0.2.0): in the launcher, open the Mods page, switch on "HD Textures (from your disc)", then press PLAY.
