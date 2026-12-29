@@ -123,7 +123,7 @@ area = "Two players on one computer, a real controller"
 state = "A script reached a VS fight with two pads; a person has not played it, a real controller is not tested"
 
 [[known_issues]]
-text = "So far the game has only been played by a script on macOS, not by a person."
+text = "So far only scripts have played the game, not a person."
 
 [[known_issues]]
 text = "On Windows, one fight of an earlier version was played by a script (memory card, HD textures, 16:9 and sound not tested there). The Linux kit is built but not played."
