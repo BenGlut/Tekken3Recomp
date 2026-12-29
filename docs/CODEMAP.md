@@ -111,7 +111,7 @@ Version 0.3.0. psxrecomp ace50e530f; recomp-ui c40e9d59d1
 - [prepare_disc] out_dir="disc"; bin_name="Tekken 3 (Europe, Australia) (Track 1).bin"; cue_name="Tekken 3 (Europe, Australia).cue"; boot_exe="TEKKEN3/SCES_012.37"; known_boot_sha256=["d9a692151184f8375a4bf99ef76f39083c80c32a11; known_sizes=[632530416]; known_md5=[; known_sha1=[; known_crc32=[
 - [recompiler] seeds="seeds/ghidra_funcs.txt"; out_dir="generated"; strict=true
 - [runtime] window_title="Tekken 3 Recompiled"; memcard_dir="saves"; overlay_cache=true; overlay_region_floor="0x000B0510"
-- [video] renderer="opengl"; aspect_ratio="4:3"
+- [video] renderer="opengl"; aspect_ratio="4:3"; dithering="fine"
 - [widescreen] gte_game_mode=true
 - [widescreen.cull] screen_x_sites=[; bgez_sites=[; bias_lower_sites=[; bias_sites=["0x8006E464"]
 - [controller] default_mode="digital"
@@ -154,18 +154,18 @@ A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above
 - `game.toml`
   - 42: # The match and menu code of TEKKEN3.BNS is loaded at 0x800B0510 and 0x800B8E78, inside the boot program's own range (its BSS ends at
   - 43: # 0x800B0510, crt0 at 0x80079C58): without this it would be taken for stale static code and interpreted. tools/make_overlay_recipe.py.
-  - 54: # The arenas are drawn by two families of routines. The floors, at 0x80049280 and 0x80049D00, keep a tile only when one of its
-  - 55: # corners has a screen X under 368, read as unsigned ("sltiu X,368"). Those at 0x8006CC80, 0x8006CDD4 and 0x8006CF00 (walls, far
-  - 57: # then bltz). 0x8006E460 and 0x8006E464 test a box the same way. Found from what writes the pieces of a fight's picture.
-  - 60: "0x80049420", "0x8004943C", "0x80049458", "0x80049474",
-  - 61: "0x80049D6C", "0x80049D88", "0x80049DA4", "0x80049DBC",
-  - 64: "0x8006CD00", "0x8006CD08", "0x8006CD10", "0x8006CD18",
-  - 65: "0x8006CE08", "0x8006CE10", "0x8006CE18", "0x8006CF40",
-  - 66: "0x8006CF48", "0x8006CF50", "0x8006CF58",
-  - 69: "0x8006CD28", "0x8006CD30", "0x8006CD38", "0x8006CD40",
-  - 70: "0x8006CE28", "0x8006CE30", "0x8006CE38", "0x8006CF68",
-  - 71: "0x8006CF70", "0x8006CF78", "0x8006CF80", "0x8006E460",
-  - 73: bias_sites = ["0x8006E464"]
+  - 56: # The arenas are drawn by two families of routines. The floors, at 0x80049280 and 0x80049D00, keep a tile only when one of its
+  - 57: # corners has a screen X under 368, read as unsigned ("sltiu X,368"). Those at 0x8006CC80, 0x8006CDD4 and 0x8006CF00 (walls, far
+  - 59: # then bltz). 0x8006E460 and 0x8006E464 test a box the same way. Found from what writes the pieces of a fight's picture.
+  - 62: "0x80049420", "0x8004943C", "0x80049458", "0x80049474",
+  - 63: "0x80049D6C", "0x80049D88", "0x80049DA4", "0x80049DBC",
+  - 66: "0x8006CD00", "0x8006CD08", "0x8006CD10", "0x8006CD18",
+  - 67: "0x8006CE08", "0x8006CE10", "0x8006CE18", "0x8006CF40",
+  - 68: "0x8006CF48", "0x8006CF50", "0x8006CF58",
+  - 71: "0x8006CD28", "0x8006CD30", "0x8006CD38", "0x8006CD40",
+  - 72: "0x8006CE28", "0x8006CE30", "0x8006CE38", "0x8006CF68",
+  - 73: "0x8006CF70", "0x8006CF78", "0x8006CF80", "0x8006E460",
+  - 75: bias_sites = ["0x8006E464"]
 - `tools/run/arcade_end.py`
   - 9: SCREEN, MINE, THEIRS, FULL = 0x800AE1CC, 0x800A95E6, 0x800AAE72, 130
 - `tools/run/fight_speed.py`

@@ -46,6 +46,8 @@ overlay_region_floor = "0x000B0510"
 [video]
 renderer = "opengl"
 aspect_ratio = "4:3"
+# The console's dither pattern at the internal resolution: at the console's own grid it is a coarse checkerboard at 4x.
+dithering = "fine"
 
 # Only read while the tekken-3.widescreen mod asks for a wider picture; at 4:3 the margin is 0 and the game computes the same.
 [widescreen]

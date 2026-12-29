@@ -13,6 +13,8 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 - At the end of a round, two pictures came very late: the game's list of shapes loops on itself there and the engine drew
   it over and over, about 260,000 shapes a picture. It now stops drawing after 64 turns, with the same picture. In 4:3 the
   two pictures were 60 to 85 ms late, in 16:9 about 110 ms, enough for a short gap in the sound.
+- The console's dithering is now drawn fine by default: on the arenas, the coarse checkerboard of 0.2 is gone. The
+  launcher's "Dithering" setting gives it back ("On").
 
 ## 0.2.1 - 2026-12-28
 

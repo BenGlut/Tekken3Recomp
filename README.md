@@ -172,6 +172,8 @@ In the launcher, open the **Mods** page and switch on **Widescreen 16:9**, then 
 - The health bars, names and timer of a fight stay where they were on the 4:3 picture.
 - **Tekken Force stays 4:3**, with black sides: the game only loads its street as wide as its own screen, and wider showed
   wrong pieces at the sides.
+- Tried by a script on a Mac mini M4 only: 20 minutes of arcade fights with 16:9 and HD textures on, without a sound gap.
+  Two players and the endings were not tried in 16:9.
 
 ## Controls
 

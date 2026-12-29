@@ -107,6 +107,10 @@ area = "HD textures made from your disc (optional)"
 state = "Works on macOS, switched on in the launcher and played by a script; films stay original. Mac mini M4, arcade at 4x: 30 minutes without a sound gap with them on, up to 1.3 GB of memory"
 
 [[status]]
+area = "Widescreen 16:9 (optional)"
+state = "Works on macOS, played by a script: 20 minutes of arcade fights with HD textures on, no sound gap (Mac mini M4, 4x). Tekken Force stays 4:3; two players and endings not tried in 16:9"
+
+[[status]]
 area = "Memory card: options saved, found again after a restart"
 state = "Works, played by a script on macOS"
 

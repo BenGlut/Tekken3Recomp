@@ -157,6 +157,16 @@ picture.
 - Engine branch `looped-list-redraws` (on `dma.c`): the walk stops at the first entry seen again, charges the game the time
   and leaves the registers of the whole walk, and draws 64 turns (no blending mode changes a pixel after 31). From the same
   save state with the same buttons, 13 pictures around the loop are the same byte for byte with and without it.
+- With it, 20 minutes alone (Mac mini M4, arcade at 4x, 16:9 and HD): no sound gap, 12 fights, 49.98 to 49.99 VBlanks a
+  second, no unknown dispatch. Of the pictures taken each minute, 15 of 20 show a fight under way (the others: 2 versus
+  screens, 2 replays, 1 "continue").
+
+## Dithering (0.3.0)
+
+`[video] dithering = "fine"`. Compared at 4x on the title menu, the mode list and a fight: the two menus are the same in the
+three modes; on the arena, "on" (the console's own grid) draws a checkerboard of 4x4 blocks all over the sky and floor,
+"fine" leaves a faint pattern at the internal resolution, "off" none. "fine" is what the launcher's "Best" preset sets. A
+folder where the player saved the launcher's settings may keep "on" (not tried).
 
 ## Commands
 
