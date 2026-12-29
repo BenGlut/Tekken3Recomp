@@ -5,6 +5,7 @@ New in 0.3.0:
 - Optional 16:9: in the launcher, open the Mods page, switch on "Widescreen 16:9", then press PLAY. Fights show more of the
   arena on each side, nothing is stretched. Menus, the fighter choice, the versus screen and the films stay 4:3, and the bars
   at the top of a fight stay where they were. Tekken Force stays 4:3. OpenGL (the default).
+- The two very late pictures at the end of a round are gone (in 16:9 they were heard as a short gap in the sound).
 - Unpack it over your older folder: it asks to rebuild; saves, settings and mods stay.
 
 HD textures (since 0.2.0): in the launcher, open the Mods page, switch on "HD Textures (from your disc)", then press PLAY.

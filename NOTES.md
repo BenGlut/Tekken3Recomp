@@ -123,7 +123,8 @@ picture.
   row dirty once instead of once per pixel (same pixels, `tests/test_sw_flat_fill.c`), and `hd_texture_pack_invalidate`
   uses fixed lists instead of two vectors. Same folder, watchdog and 25-minute run with the two files replaced (BB8, HD on):
   49.98 to 49.99 each minute, 0 sound gaps, 29 late moments over 45 ms, the longest 83 ms (before: 31, 6 over 100 ms, 5 gaps).
-  Flat triangles are still where most late stacks are.
+  Flat triangles are still where most late stacks are. The moment that drew
+  so many was found in 0.3.0: the looped list below.
 - **0.2.1 kit, by the player's path** (BB8, 2026-12-28; macOS kit of `a4090de5` made with `mac_kit.sh`, GitHub being out of
   Mac runners): public 0.2.0 set up, HD switched on and PLAY in the launcher, the 0.2.1 kit unzipped over it, the program asks
   to rebuild, 1 of 831 objects older than the rebuild (the toolchain's Python), old save state loads, cards, settings and the
@@ -145,6 +146,17 @@ picture.
   side margins showed other textures there. The mod closes the engine's side shutters while the mode word `0x80097F08` is 5
   (0 arcade, 3 time attack, 4 survival, 6 practice), found by comparing the RAM of a fight in each mode.
 - To see a wide picture from a script: `screenshot_wide_hires` (`screenshot_hires` gives the 4:3 part only).
+
+## The looped drawing list at the end of a round (0.3.0)
+
+- At the end of a round, between the replay and the winner's pose, the list the game sends to the GPU links back to one of its
+  own entries (64 or 128 black quads in the loop), for two pictures in a row. The engine walked it to its limit of 262,144
+  entries and drew every turn: 60 to 85 ms a picture in 4:3 with HD textures, about 110 ms in 16:9 (the engine does more for
+  each shape there). Mac mini M4, arcade at 4x, 16:9 and HD, 20 minutes alone: 11 sound gaps; the same in 4:3: none. Why the
+  game's list loops is not known.
+- Engine branch `looped-list-redraws` (on `dma.c`): the walk stops at the first entry seen again, charges the game the time
+  and leaves the registers of the whole walk, and draws 64 turns (no blending mode changes a pixel after 31). From the same
+  save state with the same buttons, 13 pictures around the loop are the same byte for byte with and without it.
 
 ## Commands
 
