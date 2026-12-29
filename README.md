@@ -77,7 +77,8 @@
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **HD textures** | Optional: made on your computer from your own disc, with a switch in the launcher ([below](#hd-textures)). The films stay as they are |
 | <img src="docs/readme/i-systems.svg" width="24" height="24" alt=""> | **Widescreen** | Optional: fights fill a 16:9 screen, with a switch in the launcher ([below](#widescreen)). Nothing is stretched |
 
-This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, and a real controller
+This is an **early version**. A script played it on macOS (Apple Silicon), and one fight on a Windows 11 PC (Core i5-6500, Intel HD Graphics 530;
+memory card, HD textures and sound not tested there); no person has played it yet, and a real controller
 is not tested. Tell us how far you get: open an issue with your system and the place in the game.
 
 ## Play in four steps
