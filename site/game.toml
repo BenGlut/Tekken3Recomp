@@ -126,4 +126,4 @@ state = "A script reached a VS fight with two pads; a person has not played it, 
 text = "So far the game has only been played by a script on macOS, not by a person."
 
 [[known_issues]]
-text = "Windows and Linux kits are built but not played."
+text = "On Windows, one fight of an earlier version was played by a script (memory card, HD textures, 16:9 and sound not tested there). The Linux kit is built but not played."

@@ -78,7 +78,7 @@
 | <img src="docs/readme/i-systems.svg" width="24" height="24" alt=""> | **Widescreen** | Optional: fights fill a 16:9 screen, with a switch in the launcher ([below](#widescreen)). Nothing is stretched |
 
 This is an **early version**. A script played it on macOS (Apple Silicon), and one fight on a Windows 11 PC (Core i5-6500, Intel HD Graphics 530;
-memory card, HD textures and sound not tested there); no person has played it yet, and a real controller
+version 0.2; memory card, HD textures, 16:9 and sound not tested there); no person has played it yet, and a real controller
 is not tested. Tell us how far you get: open an issue with your system and the place in the game.
 
 ## Play in four steps
@@ -89,7 +89,7 @@ is not tested. Tell us how far you get: open an issue with your system and the p
 |:---:|:---:|:---:|
 | Apple Silicon (M1 or newer) | Windows 10 / 11, 64-bit | x64 |
 | `…-macos-arm64.zip` | `…-windows-x64.zip` | `…-linux-x64.zip` |
-| Set up from the disc and played by a script | Built; its setup window starts on a test machine. Not played | Built. Not played |
+| Set up from the disc and played by a script | One fight of 0.2 played by a script on a Windows 11 PC | Built. Not played |
 
 All three are on the latest release page. Unzip yours into a folder of its own, for example `Documents/Tekken 3`.
 

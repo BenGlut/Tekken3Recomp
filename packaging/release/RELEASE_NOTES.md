@@ -22,5 +22,5 @@ Tested by a script on macOS (Apple Silicon): on a Mac mini M4, 20 minutes of arc
 no sound gap.
 
 Not tested: a real controller, a person playing, Theatre, Tekken Ball, playing the unlocked fighters, two players or an
-ending in 16:9, Windows and Linux in play, HD textures on Windows and Linux. Arcade was played to its ending only by a
+ending in 16:9, this version in play on Windows and Linux, HD textures there. Arcade was played to its ending only by a
 script that wins by writing the health bars into the game's memory.
