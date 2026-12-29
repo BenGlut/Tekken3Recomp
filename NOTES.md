@@ -168,6 +168,10 @@ three modes; on the arena, "on" (the console's own grid) draws a checkerboard of
 "fine" leaves a faint pattern at the internal resolution, "off" none. "fine" is what the launcher's "Best" preset sets. A
 folder where the player saved the launcher's settings may keep "on" (not tried).
 
+The 16:9 switch was also tried by a click in the launcher (`LNG_SCRIPT` on a Mac mini M4: Mods page, the box, PLAY): the
+launcher wrote the mod as on, and the arcade fight filled a 960x540 picture with the bars where they were, no unknown
+dispatch.
+
 ## Commands
 
 Heavy jobs go one at a time through `tools/heavy_lock.sh`. Debug port 4384. The disc is read from `ISO/`, which git ignores.
