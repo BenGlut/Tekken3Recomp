@@ -35,7 +35,7 @@ measured_on = "Mac mini M4, 2026-12-27"
 [systems]
 macos = "played"
 windows = "played"
-linux = "built"
+linux = "starts"
 
 [hd]
 method = "switch"

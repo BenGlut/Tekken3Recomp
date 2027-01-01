@@ -28,6 +28,9 @@ Version 0.3.0. psxrecomp ace50e530f; recomp-ui c40e9d59d1
 - `kit-smoke-windows.yml`: Smoke test of a Windows kit (published, or from a Setup kit run) on a clean Windows runner, without a disc.
 - `setup-kit.yml`: Self-compile kits (setup host, no game code) for Linux, Windows and macOS.
 
+## docs/validation
+- `2027-01-01-linux-start.md`: Public Linux kit startup verification
+
 ## mods/plugins
 - `tekken3_hd_textures.cpp`: HD Textures (from your disc): before the game starts, make the texture pack with tools/assets/tekken3_hdpack.py from the disc the player selected, ...
 - `tekken3_widescreen.c`: Tekken 3 (Europe, Australia, SCES-01237): 16:9, a trusted static plugin.

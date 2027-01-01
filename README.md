@@ -81,6 +81,8 @@ This is an **early version**. A script played it on macOS (Apple Silicon), and o
 version 0.2; memory card, HD textures, 16:9 and sound not tested there); no person has played it yet, and a real controller
 is not tested. Tell us how far you get: open an issue with your system and the place in the game.
 
+The public Linux kit also installed, generated code, built and opened the intro in an Ubuntu 24.04 x64 container on an Apple M4 (16 GB). Six code files compiled; the check reached frame 6019. This was a build and startup check, not interactive play, speed, sound, HD or save testing.
+
 ## Play in four steps
 
 ### 1. Download the game for your system
